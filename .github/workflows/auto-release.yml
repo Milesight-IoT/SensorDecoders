@@ -1,0 +1,108 @@
+name: Auto Release
+
+# main 分支每次有新提交（合 PR / 直接 push）即自动打时间戳 tag 并发布 Release
+# 无需维护 version.json，版本号 = HEAD commit 的 UTC 时间戳（vYYYYMMDD.HHMMSS）
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: auto-release-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  auto-release:
+    name: Build and publish timestamped release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute release tag (UTC timestamp of HEAD commit)
+        id: ver
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+
+          ts=$(TZ=UTC git log -1 --format='%cd' --date='format-local:%Y%m%d.%H%M%S')
+          tag="v${ts}"
+
+          # 同一秒重复触发时追加序号，避免 tag 冲突
+          n=0
+          while git rev-parse -q --verify "refs/tags/${tag}" >/dev/null 2>&1; do
+            n=$((n + 1))
+            tag="v${ts}-${n}"
+          done
+
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "Release tag: ${tag}"
+
+      - name: Build release archive
+        id: archive
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          archive_name="sensor-decoders-${TAG}.zip"
+          archive_path="${RUNNER_TEMP}/${archive_name}"
+          git archive --format=zip --prefix="SensorDecoders-${TAG}/" --output "$archive_path" "$GITHUB_SHA"
+
+          echo "path=${archive_path}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare release notes
+        id: notes
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          notes_path="${RUNNER_TEMP}/release-notes.md"
+          {
+            echo "## Release Info"
+            echo
+            echo "- Version: ${TAG}"
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/sensor-decoders-${TAG}.zip"
+          } > "$notes_path"
+
+          # 与上一个时间戳 tag 对比，列出本次更新的 decoder 文件
+          prev_tag=$(git tag --sort=-creatordate | grep -E '^v[0-9]{8}\.[0-9]{6}(-[0-9]+)?$' | head -n 1 || true)
+          if [ -n "$prev_tag" ]; then
+            {
+              echo
+              echo "## Updated decoders (since ${prev_tag})"
+              echo
+            } >> "$notes_path"
+
+            changed=$(git diff --name-only --find-renames "${prev_tag}" "${GITHUB_SHA}" -- '*-decoder.js' '*-encoder.js' '*-codec.json' | sort)
+            if [ -n "$changed" ]; then
+              while IFS= read -r f; do
+                printf -- '- `%s`\n' "$f" >> "$notes_path"
+              done <<< "$changed"
+            else
+              echo "- None (no decoder changes)" >> "$notes_path"
+            fi
+          fi
+
+          echo "path=${notes_path}" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          ARCHIVE: ${{ steps.archive.outputs.path }}
+          NOTES: ${{ steps.notes.outputs.path }}
+        run: |
+          gh release create "$TAG" "$ARCHIVE" \
+            --title "$TAG" \
+            --notes-file "$NOTES" \
+            --target "$GITHUB_SHA"
