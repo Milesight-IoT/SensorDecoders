@@ -83,14 +83,14 @@ function milesightDeviceDecode(bytes) {
         else if (includes(gpio_input_chns, channel_id) && channel_type === 0x00) {
             var id = channel_id - gpio_input_chns[0] + 1;
             var gpio_input_name = "gpio_input_" + id;
-            decoded[gpio_input_name] = readOnOffStatus(bytes[i]);
+            decoded[gpio_input_name] = readGPIOStatus(bytes[i]);
             i += 1;
         }
         // GPIO OUTPUT
         else if (includes(gpio_output_chns, channel_id) && channel_type === 0x01) {
             var id = channel_id - gpio_output_chns[0] + 1;
             var gpio_output_name = "gpio_output_" + id;
-            decoded[gpio_output_name] = readOnOffStatus(bytes[i]);
+            decoded[gpio_output_name] = readGPIOStatus(bytes[i]);
             i += 1;
         }
         // GPIO AS COUNTER
@@ -229,7 +229,7 @@ function milesightDeviceDecode(bytes) {
                     // AS GPIO INPUT
                     if (type === 0) {
                         var name = "gpio_input_" + (j + 1);
-                        data[name] = readOnOffStatus(readUInt32LE(bytes.slice(i, i + 4)));
+                        data[name] = readGPIOStatus(readUInt32LE(bytes.slice(i, i + 4)));
                         i += 4;
                     }
                     // AS COUNTER
@@ -242,7 +242,7 @@ function milesightDeviceDecode(bytes) {
                 // GPIO OUTPUT
                 else if (j < 6) {
                     var name = "gpio_output_" + (j - 4 + 1);
-                    data[name] = readOnOffStatus(bytes[i]);
+                    data[name] = readGPIOStatus(bytes[i]);
                     i += 1;
                 }
                 // PT100
@@ -445,6 +445,11 @@ function readResetEvent(status) {
 
 function readOnOffStatus(status) {
     var status_map = { 0: "off", 1: "on" };
+    return getValue(status_map, status);
+}
+
+function readGPIOStatus(status) {
+    var status_map = { 0: "low", 1: "high" };
     return getValue(status_map, status);
 }
 
