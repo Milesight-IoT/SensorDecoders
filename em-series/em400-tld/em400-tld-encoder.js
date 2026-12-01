@@ -104,6 +104,15 @@ function milesightDeviceEncode(payload) {
     if ("sensor_convergence" in payload) {
         encoded = encoded.concat(setSensorConvergence(payload.sensor_convergence));
     }
+    if ("tilt_threshold" in payload) {
+        encoded = encoded.concat(setTiltThreshold(payload.tilt_threshold));
+    }
+    if ("azure_udp_endpoint" in payload) {
+        encoded = encoded.concat(setAzureUdpEndpoint(payload.azure_udp_endpoint));
+    }
+    if ("azure_symmetric_key" in payload) {
+        encoded = encoded.concat(setAzureSymmetricKey(payload.azure_symmetric_key));
+    }
 
     return encoded;
 }
@@ -361,6 +370,131 @@ function setSensorConvergence(sensor_convergence) {
     validateEnum("sensor_convergence", sensor_convergence, ["no", "yes"]);
     if (sensor_convergence === "no") return [];
     return [0xff, 0xa6];
+}
+
+function setTiltThreshold(tilt_threshold) {
+    validateInteger("tilt_threshold", tilt_threshold);
+    validateRange("tilt_threshold", tilt_threshold, 10, 85);
+
+    var buffer = new Buffer(3);
+    buffer.writeUInt8(0xff);
+    buffer.writeUInt8(0xa7);
+    buffer.writeUInt8(tilt_threshold);
+    return buffer.toBytes();
+}
+
+function setAzureUdpEndpoint(azure_udp_endpoint) {
+    var host = azure_udp_endpoint.host;
+    var port = azure_udp_endpoint.port;
+
+    validateAzureHost("azure_udp_endpoint.host", host);
+    validateInteger("azure_udp_endpoint.port", port);
+    if (host.length === 0) {
+        if (port !== 0) {
+            throw new Error("azure_udp_endpoint.port must be 0 when host is empty");
+        }
+    } else {
+        validateRange("azure_udp_endpoint.port", port, 1, 65535);
+    }
+
+    var buffer = new Buffer(5 + host.length);
+    buffer.writeUInt8(0xff);
+    buffer.writeUInt8(0xa8);
+    buffer.writeUInt8(host.length);
+    writeAscii(buffer, host);
+    buffer.writeUInt16LE(port);
+    return buffer.toBytes();
+}
+
+function setAzureSymmetricKey(azure_symmetric_key) {
+    validateStandardBase64("azure_symmetric_key", azure_symmetric_key);
+
+    var buffer = new Buffer(3 + azure_symmetric_key.length);
+    buffer.writeUInt8(0xff);
+    buffer.writeUInt8(0xa9);
+    buffer.writeUInt8(azure_symmetric_key.length);
+    writeAscii(buffer, azure_symmetric_key);
+    return buffer.toBytes();
+}
+
+function writeAscii(buffer, value) {
+    for (var i = 0; i < value.length; i++) {
+        buffer.writeUInt8(value.charCodeAt(i));
+    }
+}
+
+function validateInteger(key, value) {
+    if (typeof value !== "number" || value % 1 !== 0) {
+        throw new Error(key + " must be an integer");
+    }
+}
+
+function validateAzureHost(key, host) {
+    if (typeof host !== "string") {
+        throw new Error(key + " must be a string");
+    }
+    if (host.length === 0) return;
+    if (host.length > 63 || !isAscii(host) || !isAzureHost(host)) {
+        throw new Error(key + " must be an IPv4 address or domain name with length in range [1, 63]");
+    }
+}
+
+function isAscii(value) {
+    for (var i = 0; i < value.length; i++) {
+        if (value.charCodeAt(i) > 0x7f) return false;
+    }
+    return true;
+}
+
+function isAzureHost(host) {
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) return isIPv4(host);
+
+    var labels = host.split(".");
+    for (var i = 0; i < labels.length; i++) {
+        if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(labels[i])) return false;
+    }
+    return true;
+}
+
+function isIPv4(host) {
+    var parts = host.split(".");
+    if (parts.length !== 4) return false;
+
+    for (var i = 0; i < parts.length; i++) {
+        if (!/^(0|[1-9]\d{0,2})$/.test(parts[i])) return false;
+        if (parseInt(parts[i], 10) > 255) return false;
+    }
+    return true;
+}
+
+function validateStandardBase64(key, value) {
+    if (typeof value !== "string" || value.length < 4 || value.length > 68 || value.length % 4 !== 0) {
+        throw new Error(key + " must be standard Base64 with length in range [4, 68]");
+    }
+
+    var alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    var padding = 0;
+    if (value.charAt(value.length - 1) === "=") padding += 1;
+    if (value.charAt(value.length - 2) === "=") padding += 1;
+
+    for (var i = 0; i < value.length - padding; i++) {
+        if (alphabet.indexOf(value.charAt(i)) === -1) {
+            throw new Error(key + " must be standard Base64");
+        }
+    }
+    for (var j = value.length - padding; j < value.length; j++) {
+        if (value.charAt(j) !== "=") {
+            throw new Error(key + " must be standard Base64");
+        }
+    }
+
+    if (padding > 0) {
+        var last = alphabet.indexOf(value.charAt(value.length - padding - 1));
+        var unused_bits = padding === 1 ? 2 : 4;
+        if (last < 0 || (last & ((1 << unused_bits) - 1)) !== 0) {
+            throw new Error(key + " must be standard Base64");
+        }
+    }
 }
 
 function readEnableValue(key, value) {

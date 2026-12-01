@@ -78,6 +78,9 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | `background_convergence_interval` | `ffa4` | 1-byte hour |
 | `tilt_calibration` | `ffa5` | `"yes"` sends action |
 | `sensor_convergence` | `ffa6` | `"yes"` sends action |
+| `tilt_threshold` | `ffa7` | 1-byte angle, integer 10–85 °, default 20 |
+| `azure_udp_endpoint` | `ffa8` | `host_len` + ASCII host + `port` u16 LE. Empty host and port `0` clears it |
+| `azure_symmetric_key` | `ffa9` | `key_len` + standard Base64 ASCII, length 4–68, no trailing NUL |
 
 ## Decoder Example
 
@@ -162,4 +165,8 @@ For more detailed information, please visit [Milesight Official Website](https:/
 { "background_convergence_interval": 24 }       // ffa418
 { "tilt_calibration": "yes" }                   // ffa5
 { "sensor_convergence": "yes" }                 // ffa6
+{ "tilt_threshold": 20 }                        // ffa714
+{ "azure_udp_endpoint": { "host": "10.0.0.8", "port": 5683 } } // ffa80831302e302e302e383316
+{ "azure_udp_endpoint": { "host": "", "port": 0 } } // ffa8000000
+{ "azure_symmetric_key": "AQIDBA==" }           // ffa9084151494442413d3d
 ```
