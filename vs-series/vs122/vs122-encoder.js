@@ -386,7 +386,7 @@ function setD2DEnable(d2d_enable) {
 
 /**
  * set d2d key
- * @param {string} d2d_key
+ * @param {string} d2d_key 16 hex characters, case-insensitive
  * @example { "d2d_key": "0000000000000000" }
  */
 function setD2DKey(d2d_key) {
@@ -396,7 +396,7 @@ function setD2DKey(d2d_key) {
     if (d2d_key.length !== 16) {
         throw new Error("d2d_key must be 16 characters");
     }
-    if (!/^[0-9A-F]+$/.test(d2d_key)) {
+    if (!/^[0-9a-fA-F]+$/.test(d2d_key)) {
         throw new Error("d2d_key must be hex string [0-9A-F]");
     }
 
@@ -421,6 +421,9 @@ function setD2DOccupiedConfig(d2d_occupied_config) {
     var enable = d2d_occupied_config.enable;
     var command = d2d_occupied_config.command;
 
+    if (typeof region !== "number" || region < 1 || region > 16) {
+        throw new Error("d2d_occupied_config.region must be between 1 and 16");
+    }
     var enable_map = { 0: "disable", 1: "enable" };
     var enable_values = getValues(enable_map);
     if (enable_values.indexOf(enable) === -1) {
@@ -448,7 +451,7 @@ function setD2DOccupiedConfig(d2d_occupied_config) {
  * @param {number} d2d_vacant_config.region range: [1, 16]
  * @param {number} d2d_vacant_config.enable values: (0: disable, 1: enable)
  * @param {string} d2d_vacant_config.command
- * @param {number} d2d_vacant_config.delay_time unit: second
+ * @param {number} d2d_vacant_config.delay_time unit: second, range: [0, 600]
  * @example { "d2d_vacant_config": { "region": 1, "enable": 1, "command": "1111", "delay_time": 600 } }
  */
 function setD2DVacantConfig(d2d_vacant_config) {
@@ -457,6 +460,12 @@ function setD2DVacantConfig(d2d_vacant_config) {
     var command = d2d_vacant_config.command;
     var delay_time = d2d_vacant_config.delay_time;
 
+    if (typeof region !== "number" || region < 1 || region > 16) {
+        throw new Error("d2d_vacant_config.region must be between 1 and 16");
+    }
+    if (typeof delay_time !== "number" || delay_time < 0 || delay_time > 600) {
+        throw new Error("d2d_vacant_config.delay_time must be between 0 and 600");
+    }
     var enable_map = { 0: "disable", 1: "enable" };
     var enable_values = getValues(enable_map);
     if (enable_values.indexOf(enable) === -1) {
@@ -585,7 +594,7 @@ function setFromNowOnReportInterval(from_now_on_report_interval) {
  * @param {object} people_count_jitter_config
  * @param {number} people_count_jitter_config.enable values: (0: disable, 1: enable)
  * @param {number} people_count_jitter_config.time unit: second, range: [1, 60]
- * @example { "people_count_jitter_config": { "time": 2 } }
+ * @example { "people_count_jitter_config": { "enable": 1, "time": 2 } }
  */
 function setPeopleCountJitter(people_count_jitter_config) {
     var enable = people_count_jitter_config.enable;
@@ -696,8 +705,8 @@ function setTimedResetCumulativeEnable(timed_reset_cumulative_enable) {
  * @param {number} reset_cumulative_schedule.week_cycle.thu values: (0: disable, 1: enable)
  * @param {number} reset_cumulative_schedule.week_cycle.fri values: (0: disable, 1: enable)
  * @param {number} reset_cumulative_schedule.week_cycle.sat values: (0: disable, 1: enable)
- * @param {number} reset_cumulative_schedule.time unit: minute, range: [0, 1439], "20:30" -> 20*60 + 30 = 1230min
- * @example { "reset_cumulative_schedule": { "index": 1, "week_cycle": { "sun": 1, "mon": 1, "tue": 1, "wed": 1, "thu": 1, "fri": 1, "sat": 1 }, "time": 10 } }
+ * @param {number} reset_cumulative_schedule.time unit: minute, range: [0, 1439], e.g. 20:30 is 20*60 + 30 = 1230
+ * @example { "reset_cumulative_schedule": { "mode": 1, "index": 1, "week_cycle": { "sun": 1, "mon": 1, "tue": 1, "wed": 1, "thu": 1, "fri": 1, "sat": 1 }, "time": 10 } }
  */
 function setResetCumulativeSchedule(reset_cumulative_schedule) {
     var mode = reset_cumulative_schedule.mode;
@@ -710,19 +719,25 @@ function setResetCumulativeSchedule(reset_cumulative_schedule) {
     if (mode_values.indexOf(mode) === -1) {
         throw new Error("reset_cumulative_schedule._item.mode must be one of " + mode_values.join(", "));
     }
+    if (typeof index !== "number" || index < 1 || index > 5) {
+        throw new Error("reset_cumulative_schedule._item.index must be between 1 and 5");
+    }
     var enable_map = { 0: "disable", 1: "enable" };
     var enable_values = getValues(enable_map);
     var week_mask = 0x00;
-    var week_offset_bitmap = { "sun": 0, "mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6 };
+    var week_keys = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+    var week_offset_bitmap = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
     for (var key in week_cycle) {
-        if (key in week_cycle) {
-            if (enable_values.indexOf(week_cycle[key]) === -1) {
-                throw new Error("reset_cumulative_schedule._item.week_cycle[" + key + "] must be one of " + enable_values.join(", "));
-            }
-            week_mask |= getValue(enable_map, week_cycle[key]) << week_offset_bitmap[key];
+        // an unknown key must not fall into bit 0 silently
+        if (week_keys.indexOf(key) === -1) {
+            throw new Error("reset_cumulative_schedule._item.week_cycle[" + key + "] must be one of " + week_keys.join(", "));
         }
+        if (enable_values.indexOf(week_cycle[key]) === -1) {
+            throw new Error("reset_cumulative_schedule._item.week_cycle[" + key + "] must be one of " + enable_values.join(", "));
+        }
+        week_mask |= getValue(enable_map, week_cycle[key]) << week_offset_bitmap[key];
     }
-    if (time < 0 || time > 1439) {
+    if (typeof time !== "number" || time < 0 || time > 1439) {
         throw new Error("reset_cumulative_schedule._item.time must be between 0 and 1439");
     }
 
@@ -1241,7 +1256,7 @@ function setD2DPassiveOccupiedConfig(d2d_passive_occupied_config) {
     var enable = d2d_passive_occupied_config.enable;
     var command = d2d_passive_occupied_config.command;
 
-    if (region < 1 || region > 16) {
+    if (typeof region !== "number" || region < 1 || region > 16) {
         throw new Error("d2d_passive_occupied_config.region must be between 1 and 16");
     }
     var enable_map = { 0: "disable", 1: "enable" };
@@ -1347,7 +1362,7 @@ function setRadarOccupancyAssistEnable(radar_occupancy_assist_enable) {
  * @example { "radar_occupancy_hold_time": 10 }
  */
 function setRadarOccupancyHoldTime(radar_occupancy_hold_time) {
-    if (radar_occupancy_hold_time < 0 || radar_occupancy_hold_time > 60) {
+    if (typeof radar_occupancy_hold_time !== "number" || radar_occupancy_hold_time < 0 || radar_occupancy_hold_time > 60) {
         throw new Error("radar_occupancy_hold_time must be between 0 and 60");
     }
 
@@ -1369,10 +1384,10 @@ function setRegionPassbyFilterConfig(region_passby_filter_config) {
     var region = region_passby_filter_config.region;
     var time = region_passby_filter_config.time;
 
-    if (region < 1 || region > 16) {
+    if (typeof region !== "number" || region < 1 || region > 16) {
         throw new Error("region_passby_filter_config.region must be between 1 and 16");
     }
-    if (time < 0 || time > 3600) {
+    if (typeof time !== "number" || time < 0 || time > 3600) {
         throw new Error("region_passby_filter_config.time must be between 0 and 3600");
     }
 
@@ -1419,7 +1434,7 @@ function setPassiveOccupancyConfig(passive_occupancy_config) {
 function setRegionPassiveOccupancyConfig(region_passive_occupancy_config) {
     var region = region_passive_occupancy_config.region;
 
-    if (region < 1 || region > 16) {
+    if (typeof region !== "number" || region < 1 || region > 16) {
         throw new Error("region_passive_occupancy_config.region must be between 1 and 16");
     }
 
@@ -1453,13 +1468,13 @@ function writePassiveOccupancyConfig(buffer, config, name) {
     if (enable_values.indexOf(timeout_alarm_enable) === -1) {
         throw new Error(name + ".timeout_alarm_enable must be one of " + enable_values.join(", "));
     }
-    if (leftover_type < 0 || leftover_type > 7) {
+    if (typeof leftover_type !== "number" || leftover_type < 0 || leftover_type > 7) {
         throw new Error(name + ".leftover_type must be between 0 and 7");
     }
-    if (min_occupancy_time < 0 || min_occupancy_time > 3600) {
+    if (typeof min_occupancy_time !== "number" || min_occupancy_time < 0 || min_occupancy_time > 3600) {
         throw new Error(name + ".min_occupancy_time must be between 0 and 3600");
     }
-    if (timeout < 1 || timeout > 86400) {
+    if (typeof timeout !== "number" || timeout < 1 || timeout > 86400) {
         throw new Error(name + ".timeout must be between 1 and 86400");
     }
     // the device ignores the whole command when the alarm is on and min_occupancy_time >= timeout
