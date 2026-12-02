@@ -38,18 +38,10 @@ function milesightDeviceDecode(bytes) {
             decoded.protocol_version = bytes[i];
             i += 1;
         }
-        // SERIAL NUMBER (6B -> 12-char sn, 8B -> 16-char sn, VS122 uses 8B)
+        // SERIAL NUMBER (8B -> 16-char sn, VS122 sn is always 8B)
         else if (channel_id === 0xff && channel_type === 0x08) {
-            var sn_length = 6;
-            // sn bytes are decimal digit pairs, 0xff can never appear inside an sn,
-            // and the following frame of the device info packet starts with 0xff
-            if (bytes[i + 6] !== 0xff && bytes[i + 6] !== undefined) {
-                if (bytes[i + 8] === 0xff || bytes[i + 8] === undefined) {
-                    sn_length = 8;
-                }
-            }
-            decoded.sn = readSerialNumber(bytes.slice(i, i + sn_length));
-            i += sn_length;
+            decoded.sn = readSerialNumber(bytes.slice(i, i + 8));
+            i += 8;
         }
         // HARDWARE VERSION
         else if (channel_id === 0xff && channel_type === 0x09) {
@@ -63,8 +55,8 @@ function milesightDeviceDecode(bytes) {
         }
         // PEOPLE IN/OUT
         else if (channel_id === 0x05 && channel_type === 0xcc) {
-            decoded.people_in = readInt16LE(bytes.slice(i, i + 2));
-            decoded.people_out = readInt16LE(bytes.slice(i + 2, i + 4));
+            decoded.people_in = readUInt16LE(bytes.slice(i, i + 2));
+            decoded.people_out = readUInt16LE(bytes.slice(i + 2, i + 4));
             i += 4;
         }
         // PEOPLE MAX
