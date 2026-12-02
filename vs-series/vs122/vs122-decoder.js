@@ -472,6 +472,50 @@ function handle_downlink_response_ext(code, channel_type, bytes, offset) {
             decoded.d2d_occupied_enable = readEnableStatus(bytes[offset]);
             offset += 1;
             break;
+        // the device reports these commands back in the same format
+        case 0xe4:
+            decoded.d2d_passive_occupied_config = {};
+            // region 1 is 0x00 on wire
+            decoded.d2d_passive_occupied_config.region = readUInt8(bytes[offset]) + 1;
+            decoded.d2d_passive_occupied_config.enable = readEnableStatus(bytes[offset + 1]);
+            decoded.d2d_passive_occupied_config.command = readD2DCommand(bytes.slice(offset + 2, offset + 4));
+            offset += 4;
+            break;
+        case 0xe5:
+            decoded.d2d_passive_occupied_enable = readEnableStatus(bytes[offset]);
+            offset += 1;
+            break;
+        case 0xe7:
+            decoded.sd_card_format = readYesNoStatus(bytes[offset]);
+            offset += 1;
+            break;
+        case 0xe8:
+            decoded.radar_occupancy_assist_enable = readEnableStatus(bytes[offset]);
+            offset += 1;
+            break;
+        case 0xe9:
+            decoded.radar_occupancy_hold_time = readUInt8(bytes[offset]);
+            offset += 1;
+            break;
+        case 0xea:
+            decoded.region_passby_filter_config = {};
+            // region starts from 1 on wire
+            decoded.region_passby_filter_config.region = readUInt8(bytes[offset]);
+            decoded.region_passby_filter_config.time = readUInt16LE(bytes.slice(offset + 1, offset + 3));
+            offset += 3;
+            break;
+        case 0xeb:
+            decoded.passive_occupancy_config = {};
+            readPassiveOccupancyConfig(decoded.passive_occupancy_config, bytes, offset);
+            offset += 8;
+            break;
+        case 0xec:
+            decoded.region_passive_occupancy_config = {};
+            // region starts from 1 on wire
+            decoded.region_passive_occupancy_config.region = readUInt8(bytes[offset]);
+            readPassiveOccupancyConfig(decoded.region_passive_occupancy_config, bytes, offset + 1);
+            offset += 9;
+            break;
         default:
             throw new Error("unknown downlink response");
     }
@@ -551,6 +595,15 @@ function readPassiveOccupancyTimeoutAlarmStatus(status) {
 function readSDCardStatus(status) {
     var status_map = { 0: "normal", 1: "no_card", 3: "storage_full", 4: "card_error", 5: "need_format" };
     return getValue(status_map, status);
+}
+
+/* read enable / timeout_alarm_enable / leftover_type / min_occupancy_time / timeout into config */
+function readPassiveOccupancyConfig(config, bytes, offset) {
+    config.enable = readEnableStatus(bytes[offset]);
+    config.timeout_alarm_enable = readEnableStatus(bytes[offset + 1]);
+    config.leftover_type = readUInt8(bytes[offset + 2]);
+    config.min_occupancy_time = readUInt16LE(bytes.slice(offset + 3, offset + 5));
+    config.timeout = readUInt24LE(bytes.slice(offset + 5, offset + 8));
 }
 
 function readTriggerReportMode(mode) {
