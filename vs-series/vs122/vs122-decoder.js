@@ -447,7 +447,8 @@ function handle_downlink_response_ext(code, channel_type, bytes, offset) {
             break;
         case 0xd6:
             decoded.region_dwell_config = {};
-            decoded.region_dwell_config.region = readUInt8(bytes[offset]) + 1;
+            // region starts from 1 on wire
+            decoded.region_dwell_config.region = readUInt8(bytes[offset]);
             decoded.region_dwell_config.enable = readEnableStatus(bytes[offset + 1]);
             decoded.region_dwell_config.min_dwell_time = readUInt16LE(bytes.slice(offset + 2, offset + 4));
             offset += 4;

@@ -1082,7 +1082,8 @@ function setRegionDwellConfig(region_dwell_config) {
     var buffer = new Buffer(6);
     buffer.writeUInt8(0xf9);
     buffer.writeUInt8(0xd6);
-    buffer.writeUInt8(region - 1);
+    // region starts from 1 on wire (VS121 sends region - 1)
+    buffer.writeUInt8(region);
     buffer.writeUInt8(getValue(enable_map, enable));
     buffer.writeUInt16LE(min_dwell_time);
     return buffer.toBytes();
