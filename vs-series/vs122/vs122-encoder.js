@@ -696,7 +696,7 @@ function setTimedResetCumulativeEnable(timed_reset_cumulative_enable) {
  * @param {number} reset_cumulative_schedule.week_cycle.thu values: (0: disable, 1: enable)
  * @param {number} reset_cumulative_schedule.week_cycle.fri values: (0: disable, 1: enable)
  * @param {number} reset_cumulative_schedule.week_cycle.sat values: (0: disable, 1: enable)
- * @param {number} reset_cumulative_schedule.time unit: minute, "20:30" -> 20*60 + 30 = 1230min
+ * @param {number} reset_cumulative_schedule.time unit: minute, range: [0, 1439], "20:30" -> 20*60 + 30 = 1230min
  * @example { "reset_cumulative_schedule": { "index": 1, "week_cycle": { "sun": 1, "mon": 1, "tue": 1, "wed": 1, "thu": 1, "fri": 1, "sat": 1 }, "time": 10 } }
  */
 function setResetCumulativeSchedule(reset_cumulative_schedule) {
@@ -722,14 +722,18 @@ function setResetCumulativeSchedule(reset_cumulative_schedule) {
             week_mask |= getValue(enable_map, week_cycle[key]) << week_offset_bitmap[key];
         }
     }
+    if (time < 0 || time > 1439) {
+        throw new Error("reset_cumulative_schedule._item.time must be between 0 and 1439");
+    }
 
-    var buffer = new Buffer(8);
+    // reset time is 2 bytes on VS122 (3 bytes on VS121)
+    var buffer = new Buffer(7);
     buffer.writeUInt8(0xf9);
     buffer.writeUInt8(0x95);
     buffer.writeUInt8(getValue(mode_map, mode));
     buffer.writeUInt8(index - 1);
     buffer.writeUInt8(week_mask);
-    buffer.writeUInt24LE(time);
+    buffer.writeUInt16LE(time);
     return buffer.toBytes();
 }
 
@@ -1282,6 +1286,7 @@ function setD2DPassiveOccupiedEnable(d2d_passive_occupied_enable) {
 
 /**
  * query storage status
+ * the device answers with the SD card alarm report (0x1F/0xDD), not with an echo of this command
  * @param {number} storage_status_query values: (0: no, 1: yes)
  * @example { "storage_status_query": 1 }
  */
@@ -1337,12 +1342,12 @@ function setRadarOccupancyAssistEnable(radar_occupancy_assist_enable) {
 
 /**
  * set radar occupancy hold time
- * @param {number} radar_occupancy_hold_time unit: second, range: [0, 255]
+ * @param {number} radar_occupancy_hold_time unit: second, range: [0, 60]
  * @example { "radar_occupancy_hold_time": 10 }
  */
 function setRadarOccupancyHoldTime(radar_occupancy_hold_time) {
-    if (radar_occupancy_hold_time < 0 || radar_occupancy_hold_time > 255) {
-        throw new Error("radar_occupancy_hold_time must be between 0 and 255");
+    if (radar_occupancy_hold_time < 0 || radar_occupancy_hold_time > 60) {
+        throw new Error("radar_occupancy_hold_time must be between 0 and 60");
     }
 
     var buffer = new Buffer(3);

@@ -397,8 +397,9 @@ function handle_downlink_response_ext(code, channel_type, bytes, offset) {
             for (var key in week_offset_bitmap) {
                 reset_cumulative_schedule.week_cycle[key] = readEnableStatus((week_mask >> week_offset_bitmap[key]) & 1);
             }
-            reset_cumulative_schedule.time = readUInt24LE(bytes.slice(offset + 3, offset + 6));
-            offset += 6;
+            // reset time is 2 bytes on VS122 (3 bytes on VS121)
+            reset_cumulative_schedule.time = readUInt16LE(bytes.slice(offset + 3, offset + 5));
+            offset += 5;
             decoded.reset_cumulative_schedule = decoded.reset_cumulative_schedule || [];
             decoded.reset_cumulative_schedule.push(reset_cumulative_schedule);
             break;
