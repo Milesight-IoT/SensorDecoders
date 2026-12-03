@@ -50,7 +50,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 |   Leftover Object(9-16)   | 0x1A | 0xD8 |   8    | region_9_leftover_count(1B) + region_10_leftover_count(1B) + ... + region_16_leftover_count(1B)                                                                                                                                   |
 |  Passive Occupancy Time  | 0x1B | 0xD9 |   5    | id(1B) + passive_occupancy_time_avg(2B) + passive_occupancy_time_max(2B)<br/>passive_occupancy_time_avg, unit: second                                                                                                             |
 |      Region Occupancy     | 0x1C | 0xDB |   8    | region_1_occupancy(4bit) + region_2_occupancy(4bit) + ... + region_16_occupancy(4bit)<br/>region_1_occupancy, values: (0: vacant, 1: occupied, 2: passive_occupied)<br/>low nibble is the odd region, high nibble is the even region |
-| Passive Occupancy Timeout Alarm | 0x1E | 0xDC |   2    | passive_occupancy_timeout_alarm.region(1B) + passive_occupancy_timeout_alarm.status(1B)<br/>region, values: (0: full view, 1-16: region)<br/>status, values: (0: normal, 1: alarm, 2: time_reset)                             |
+| Passive Occupancy Timeout Alarm | 0x1E | 0xDC |   2    | passive_occupancy_timeout_alarm.region(1B) + passive_occupancy_timeout_alarm.status(1B)<br/>region, values: (0: full view, 1-16: region)<br/>status, values: (0: normal, 1: alarm, 2: time_reset)<br/>a frame can carry several alarms, they are decoded as an array (one element when there is only one)                             |
 |       SD Card Alarm       | 0x1F | 0xDD |   2    | sd_card_alarm.status(1B) + sd_card_alarm.card_status(1B)<br/>status, values: (0: normal, 1: alarm)<br/>card_status, values: (0: normal, 1: no_card, 3: storage_full, 4: card_error, 5: need_format)                               |
 |       History Data        | 0x20 | 0xCE |   -    | timestamp(4B) + type(1B) + data(NB), see [History Data](#history-data)                                                                                                                                                            |
 |      Radar Occupancy      | 0x21 | 0xDE |   8    | radar_occupancy.status(1B) + radar_occupancy.target_count(1B) + radar_occupancy.target_1_distance(2B) + radar_occupancy.target_2_distance(2B) + radar_occupancy.target_3_distance(2B)<br/>status, values: (0: vacant, 1: occupied)<br/>target_N_distance, unit: mm |
@@ -82,7 +82,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | 0x27 |   4    | passive_occupancy_time_avg(2B) + passive_occupancy_time_max(2B), unit: second                                                  |
 | 0x28 |   4    | region_1_occupancy(4bit) + region_2_occupancy(4bit) + ... + region_8_occupancy(4bit)                                            |
 | 0x29 |   4    | region_9_occupancy(4bit) + region_10_occupancy(4bit) + ... + region_16_occupancy(4bit)                                          |
-| 0x2A |   2    | passive_occupancy_timeout_alarm.region(1B) + passive_occupancy_timeout_alarm.status(1B)                                        |
+| 0x2A |   2    | passive_occupancy_timeout_alarm.region(1B) + passive_occupancy_timeout_alarm.status(1B), an array with one element                                        |
 | 0x2B |   2    | sd_card_alarm.status(1B) + sd_card_alarm.card_status(1B)                                                                       |
 | 0x2C |   4    | radar_occupancy.status(1B) + radar_occupancy.target_count(1B) + radar_occupancy.target_1_distance(2B)                          |
 | 0x2D |   4    | radar_occupancy.target_2_distance(2B) + radar_occupancy.target_3_distance(2B), sent only when target count > 1                 |
@@ -159,14 +159,30 @@ For more detailed information, please visit [Milesight Official Website](https:/
 
 // 1EDC0301 1FDD0103
 {
-    "passive_occupancy_timeout_alarm": {
-        "region": 3,
-        "status": "alarm"
-    },
+    "passive_occupancy_timeout_alarm": [
+        {
+            "region": 3,
+            "status": "alarm"
+        }
+    ],
     "sd_card_alarm": {
         "status": "alarm",
         "card_status": "storage_full"
     }
+}
+
+// 1EDC0200 1EDC0000
+{
+    "passive_occupancy_timeout_alarm": [
+        {
+            "region": 2,
+            "status": "normal"
+        },
+        {
+            "region": 0,
+            "status": "normal"
+        }
+    ]
 }
 
 // 21DE01020500E8030000

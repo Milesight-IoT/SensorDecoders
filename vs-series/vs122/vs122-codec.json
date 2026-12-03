@@ -1521,7 +1521,7 @@
             "bacnet_unit_type": "UNITS_NO_UNITS"
         },
         {
-            "id": "passive_occupancy_timeout_alarm.region",
+            "id": "passive_occupancy_timeout_alarm._item.region",
             "name": "Passive Occupancy Timeout Alarm (Region)",
             "value": "",
             "unit": "",
@@ -1534,7 +1534,7 @@
             "bacnet_unit_type": "UNITS_NO_UNITS"
         },
         {
-            "id": "passive_occupancy_timeout_alarm.status",
+            "id": "passive_occupancy_timeout_alarm._item.status",
             "name": "Passive Occupancy Timeout Alarm (Status)",
             "value": "",
             "unit": "",

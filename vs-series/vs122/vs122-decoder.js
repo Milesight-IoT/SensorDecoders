@@ -171,12 +171,14 @@ function milesightDeviceDecode(bytes) {
             readRegionOccupancy(decoded, 1, 16, bytes, i);
             i += 8;
         }
-        // PASSIVE OCCUPANCY TIMEOUT ALARM
+        // PASSIVE OCCUPANCY TIMEOUT ALARM (one or more per frame)
         else if (channel_id === 0x1e && channel_type === 0xdc) {
-            decoded.passive_occupancy_timeout_alarm = {};
+            var passive_occupancy_timeout_alarm = {};
             // region: 0 means full view
-            decoded.passive_occupancy_timeout_alarm.region = readUInt8(bytes[i]);
-            decoded.passive_occupancy_timeout_alarm.status = readPassiveOccupancyTimeoutAlarmStatus(bytes[i + 1]);
+            passive_occupancy_timeout_alarm.region = readUInt8(bytes[i]);
+            passive_occupancy_timeout_alarm.status = readPassiveOccupancyTimeoutAlarmStatus(bytes[i + 1]);
+            decoded.passive_occupancy_timeout_alarm = decoded.passive_occupancy_timeout_alarm || [];
+            decoded.passive_occupancy_timeout_alarm.push(passive_occupancy_timeout_alarm);
             i += 2;
         }
         // SD CARD ALARM
@@ -791,10 +793,13 @@ function readHistoryData(bytes, offset) {
             offset += 4;
             break;
         case 0x2a:
-            data.passive_occupancy_timeout_alarm = {};
+            // same array shape as the real-time alarm, one record carries one alarm
+            data.passive_occupancy_timeout_alarm = [];
+            var passive_occupancy_timeout_alarm = {};
             // region: 0 means full view
-            data.passive_occupancy_timeout_alarm.region = readUInt8(bytes[offset]);
-            data.passive_occupancy_timeout_alarm.status = readPassiveOccupancyTimeoutAlarmStatus(bytes[offset + 1]);
+            passive_occupancy_timeout_alarm.region = readUInt8(bytes[offset]);
+            passive_occupancy_timeout_alarm.status = readPassiveOccupancyTimeoutAlarmStatus(bytes[offset + 1]);
+            data.passive_occupancy_timeout_alarm.push(passive_occupancy_timeout_alarm);
             offset += 2;
             break;
         case 0x2b:
