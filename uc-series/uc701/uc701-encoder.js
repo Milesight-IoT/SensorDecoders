@@ -1259,7 +1259,7 @@ function milesightDeviceEncode(payload) {
 		bitOptions |= payload.infrared_cmd_status.cmd.mode << 1;
 
 		// 0：Auto, 3：Low, 4：Medium, 5：High, 255：Disabled
-		bitOptions |= payload.infrared_cmd_status.cmd.air_volume << 4;
+		bitOptions |= payload.infrared_cmd_status.cmd.fan_mode << 4;
 
 		// 0: Command, 1: Local
 		bitOptions |= payload.infrared_cmd_status.cmd.cmd_type << 7;
@@ -2057,23 +2057,23 @@ function milesightDeviceEncode(payload) {
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0x82
-	if ('air_power_settings' in payload) {
+	if ('air_condition_power_settings' in payload) {
 		var buffer = new Buffer();
-		if (isValid(payload.air_power_settings.refrigeration_power)) {
+		if (isValid(payload.air_condition_power_settings.cooling_power)) {
 			buffer.writeUInt8(0x82);
 			buffer.writeUInt8(0x00);
-			if (payload.air_power_settings.refrigeration_power < 0 || payload.air_power_settings.refrigeration_power > 60000) {
-				throw betweenError('air_power_settings.refrigeration_power', 0, 60000);
+			if (payload.air_condition_power_settings.cooling_power < 0 || payload.air_condition_power_settings.cooling_power > 60000) {
+				throw betweenError('air_condition_power_settings.cooling_power', 0, 60000);
 			}
-			buffer.writeUInt16LE(payload.air_power_settings.refrigeration_power);
+			buffer.writeUInt16LE(payload.air_condition_power_settings.cooling_power);
 		}
-		if (isValid(payload.air_power_settings.heating_power)) {
+		if (isValid(payload.air_condition_power_settings.heating_power)) {
 			buffer.writeUInt8(0x82);
 			buffer.writeUInt8(0x01);
-			if (payload.air_power_settings.heating_power < 0 || payload.air_power_settings.heating_power > 60000) {
-				throw betweenError('air_power_settings.heating_power', 0, 60000);
+			if (payload.air_condition_power_settings.heating_power < 0 || payload.air_condition_power_settings.heating_power > 60000) {
+				throw betweenError('air_condition_power_settings.heating_power', 0, 60000);
 			}
-			buffer.writeUInt16LE(payload.air_power_settings.heating_power);
+			buffer.writeUInt16LE(payload.air_condition_power_settings.heating_power);
 		}
 		encoded = encoded.concat(buffer.toBytes());
 	}
@@ -3489,9 +3489,9 @@ function cmdMap() {
 		  "indicator_light_disable_settings.enable": "8000",
 		  "indicator_light_disable_settings.time": "8001",
 		  "enhanced_infrared_emission_power_enable": "81",
-		  "air_power_settings": "82",
-		  "air_power_settings.refrigeration_power": "8200",
-		  "air_power_settings.heating_power": "8201",
+		  "air_condition_power_settings": "82",
+		  "air_condition_power_settings.cooling_power": "8200",
+		  "air_condition_power_settings.heating_power": "8201",
 		  "temperature_limit_task_settings": "83",
 		  "temperature_limit_task_settings._item": "83xx",
 		  "temperature_limit_task_settings._item.enable": "83xx00",

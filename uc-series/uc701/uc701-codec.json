@@ -2,8 +2,8 @@
     "version": "1.0.0",
     "object": [
         {
-            "id": "air_power_settings.heating_power",
-            "name": "Heating Power(Air Conditioning Power Setting)",
+            "id": "air_condition_power_settings.cooling_power",
+            "name": "Refrigeration Power(Air Conditioning Power Setting)",
             "value": "0",
             "unit": "W",
             "access_mode": "RW",
@@ -19,8 +19,8 @@
             "reference": []
         },
         {
-            "id": "air_power_settings.refrigeration_power",
-            "name": "Refrigeration Power(Air Conditioning Power Setting)",
+            "id": "air_condition_power_settings.heating_power",
+            "name": "Heating Power(Air Conditioning Power Setting)",
             "value": "0",
             "unit": "W",
             "access_mode": "RW",
@@ -1734,13 +1734,13 @@
             "bacnet_unit_type_id": 62,
             "bacnet_unit_type": "UNITS_DEGREES_CELSIUS",
             "reference": [
-                "infrared_cmd_status.cmd.air_volume",
+                "infrared_cmd_status.cmd.fan_mode",
                 "infrared_cmd_status.cmd.mode",
                 "infrared_cmd_status.cmd.switch"
             ]
         },
         {
-            "id": "infrared_cmd_status.cmd.air_volume",
+            "id": "infrared_cmd_status.cmd.fan_mode",
             "name": "Fan Mode(Infrared Command)",
             "value": "",
             "unit": "",
@@ -1820,7 +1820,7 @@
             "bacnet_unit_type": "UNITS_NO_UNITS",
             "reference": [
                 "infrared_cmd_status.cmd.switch",
-                "infrared_cmd_status.cmd.air_volume"
+                "infrared_cmd_status.cmd.fan_mode"
             ]
         },
         {
@@ -1846,7 +1846,7 @@
             "bacnet_unit_type": "UNITS_NO_UNITS",
             "reference": [
                 "infrared_cmd_status.cmd.mode",
-                "infrared_cmd_status.cmd.air_volume"
+                "infrared_cmd_status.cmd.fan_mode"
             ]
         },
         {
@@ -1865,7 +1865,7 @@
             "bacnet_unit_type_id": 64,
             "bacnet_unit_type": "UNITS_DEGREES_FAHRENHEIT",
             "reference": [
-                "infrared_cmd_status.cmd.air_volume",
+                "infrared_cmd_status.cmd.fan_mode",
                 "infrared_cmd_status.cmd.mode",
                 "infrared_cmd_status.cmd.switch"
             ]

@@ -702,7 +702,7 @@ function milesightDeviceDecode(bytes) {
 				// 0：heat, 2：cool, 3：auto, 4：dehumidify, 5：ventilation
 				decoded.infrared_cmd_status.cmd.mode = extractBits(bitOptions, 1, 4);
 				// 0：Auto, 3：Low, 4：Medium, 5：High, 255：Disabled
-				decoded.infrared_cmd_status.cmd.air_volume = extractBits(bitOptions, 4, 7);
+				decoded.infrared_cmd_status.cmd.fan_mode = extractBits(bitOptions, 4, 7);
 				// 0: Command, 1: Local
 				decoded.infrared_cmd_status.cmd.cmd_type = extractBits(bitOptions, 7, 8);
 				decoded.infrared_cmd_status.cmd.control_word = decoded.infrared_cmd_status.cmd.control_word || {};
@@ -1095,13 +1095,13 @@ function milesightDeviceDecode(bytes) {
 				decoded.enhanced_infrared_emission_power_enable = readUInt8(bytes, counterObj, 1);
 				break;
 			case 0x82:
-				decoded.air_power_settings = decoded.air_power_settings || {};
-				var air_power_settings_command = readUInt8(bytes, counterObj, 1);
-				if (air_power_settings_command == 0x00) {
-					decoded.air_power_settings.refrigeration_power = readUInt16LE(bytes, counterObj, 2);
+				decoded.air_condition_power_settings = decoded.air_condition_power_settings || {};
+				var air_condition_power_settings_command = readUInt8(bytes, counterObj, 1);
+				if (air_condition_power_settings_command == 0x00) {
+					decoded.air_condition_power_settings.cooling_power = readUInt16LE(bytes, counterObj, 2);
 				}
-				if (air_power_settings_command == 0x01) {
-					decoded.air_power_settings.heating_power = readUInt16LE(bytes, counterObj, 2);
+				if (air_condition_power_settings_command == 0x01) {
+					decoded.air_condition_power_settings.heating_power = readUInt16LE(bytes, counterObj, 2);
 				}
 				break;
 			case 0x83:
@@ -1887,7 +1887,7 @@ function cmdMap() {
 		  "75": "temperature_control_mode_enable",
 		  "80": "indicator_light_disable_settings",
 		  "81": "enhanced_infrared_emission_power_enable",
-		  "82": "air_power_settings",
+		  "82": "air_condition_power_settings",
 		  "83": "temperature_limit_task_settings",
 		  "85": "vacation_task_settings",
 		  "86": "infrared_learn",
@@ -1913,8 +1913,8 @@ function cmdMap() {
 		  "7000": "fan_settings.fan_mode",
 		  "8000": "indicator_light_disable_settings.enable",
 		  "8001": "indicator_light_disable_settings.time",
-		  "8200": "air_power_settings.refrigeration_power",
-		  "8201": "air_power_settings.heating_power",
+		  "8200": "air_condition_power_settings.cooling_power",
+		  "8201": "air_condition_power_settings.heating_power",
 		  "8600": "infrared_learn.status",
 		  "8601": "infrared_learn.findnext_max",
 		  "8602": "infrared_learn.findnext",
