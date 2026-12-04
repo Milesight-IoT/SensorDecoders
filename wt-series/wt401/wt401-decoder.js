@@ -83,6 +83,9 @@ function milesightDeviceDecode(bytes) {
 				decoded.version.hardware_version = readHardwareVersion(readBytes(bytes, counterObj, 2));
 				decoded.version.firmware_version = readFirmwareVersion(readBytes(bytes, counterObj, 6));
 				break;
+			case 0xd9:
+				decoded.odm_id = readHexString(bytes, counterObj, 2);
+				break;
 			case 0xd4:
 				decoded.oem_id = readHexString(bytes, counterObj, 2);
 				break;
@@ -1005,6 +1008,29 @@ function milesightDeviceDecode(bytes) {
 			case 0x87:
 				decoded.origin_humidity = readUInt16LE(bytes, counterObj, 2) / 10;
 				break;
+			case 0x59:
+				decoded.system_status_control = decoded.system_status_control || {};
+				// 0：system off, 1：system on
+				decoded.system_status_control.on_off = readUInt8(bytes, counterObj, 1);
+				// 0：heat, 2：cool, 3：auto, 255：disable
+				decoded.system_status_control.mode = readUInt8(bytes, counterObj, 1);
+				if (decoded.system_status_control.mode == 255) {
+					decoded.system_status_control.mode = 'no apply';
+				}
+				var t1 = readInt16LE(bytes, counterObj, 2);
+				if (t1 == -1) {
+					decoded.system_status_control.temperature1 = 'no apply';
+				} else {
+					decoded.system_status_control.temperature1 = t1 / 100;
+				}
+
+				var t2 = readInt16LE(bytes, counterObj, 2);
+				if (t2 == -1) {
+					decoded.system_status_control.temperature2 = 'no apply';
+				} else {
+					decoded.system_status_control.temperature2 = t2 / 100;
+				}
+				break;
 			case 0x5c:
 				decoded.insert_temporary_plan = decoded.insert_temporary_plan || {};
 				decoded.insert_temporary_plan.id = readUInt8(bytes, counterObj, 1);
@@ -1449,6 +1475,7 @@ function cmdMap() {
 		  "13": "cfg_trigger_src",
 		  "55": "fan_error_alarm",
 		  "56": "ble_pair_fetch",
+		  "59": "system_status_control",
 		  "60": "collection_interval",
 		  "61": "reporting_interval",
 		  "62": "intelligent_display_enable",
@@ -1532,6 +1559,7 @@ function cmdMap() {
 		  "dd": "product_pn",
 		  "db": "product_sn",
 		  "da": "version",
+		  "d9": "odm_id",
 		  "d4": "oem_id",
 		  "c8": "device_status",
 		  "d8": "product_frequency_band",

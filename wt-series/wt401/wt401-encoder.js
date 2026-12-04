@@ -134,6 +134,13 @@ function milesightDeviceEncode(payload) {
 		buffer.writeHexString(payload.product_sn, 8);
 		encoded = encoded.concat(buffer.toBytes());
 	}
+	//0xd9
+	if ('odm_id' in payload) {
+		var buffer = new Buffer();
+		buffer.writeUInt8(0xd9);
+		buffer.writeHexString(payload.odm_id, 2);
+		encoded = encoded.concat(buffer.toBytes());
+	}
 	//0xd4
 	if ('oem_id' in payload) {
 		var buffer = new Buffer();
@@ -1861,6 +1868,41 @@ function milesightDeviceEncode(payload) {
 		buffer.writeUInt16LE(payload.origin_humidity * 10);
 		encoded = encoded.concat(buffer.toBytes());
 	}
+	//0x59
+	if ('system_status_control' in payload) {
+		var buffer = new Buffer();
+		buffer.writeUInt8(0x59);
+		if ([0, 1].indexOf(payload.system_status_control.on_off) === -1) {
+			throw new Error('system_status_control.on_off must be one of [0, 1]');
+		}
+		// 0：system off, 1：system on
+		buffer.writeUInt8(payload.system_status_control.on_off);
+		if (payload.system_status_control.mode == 'no apply') {
+			buffer.writeUInt8(255);
+		} else if (payload.system_status_control.mode < 0 || payload.system_status_control.mode > 5) {
+			throw new Error('system_status_control.mode must be between 0 and 5');
+		} else {
+			// 0：heat, 1：em heat, 2：cool, 3：auto, 4：dehumidify, 5：ventilation
+			buffer.writeUInt8(payload.system_status_control.mode);
+		}
+
+		if (payload.system_status_control.temperature1 == 'no apply') {
+			buffer.writeInt16LE(65535);
+		} else if (payload.system_status_control.temperature1 < 5 || payload.system_status_control.temperature1 > 35) {
+			throw new Error('system_status_control.temperature1 must be between 5 and 35');
+		} else {
+			buffer.writeInt16LE(payload.system_status_control.temperature1 * 100);
+		}
+
+		if (payload.system_status_control.temperature2 == 'no apply') {
+			buffer.writeInt16LE(65535);
+		} else if (payload.system_status_control.temperature2 < 5 || payload.system_status_control.temperature2 > 35) {
+			throw new Error('system_status_control.temperature2 must be in range [5,35]');
+		} else {
+			buffer.writeInt16LE(payload.system_status_control.temperature2 * 100);
+		}
+		encoded = encoded.concat(buffer.toBytes());
+	}
 	//0x5c
 	if ('insert_temporary_plan' in payload) {
 		var buffer = new Buffer();
@@ -2265,6 +2307,7 @@ function cmdMap() {
 		  "product_pn": "dd",
 		  "product_sn": "db",
 		  "version": "da",
+		  "odm_id": "d9",
 		  "oem_id": "d4",
 		  "device_status": "c8",
 		  "product_frequency_band": "d8",
@@ -2436,6 +2479,7 @@ function cmdMap() {
 		  "schedule_settings._item.auto_target_temperature": "7bxx0a",
 		  "origin_temperature": "86",
 		  "origin_humidity": "87",
+		  "system_status_control": "59",
 		  "insert_temporary_plan": "5c",
 		  "fan_error_alarm": "55",
 		  "filter_clean_alarm": "5b",
