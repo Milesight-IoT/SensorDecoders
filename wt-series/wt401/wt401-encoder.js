@@ -49,7 +49,7 @@ function milesightDeviceEncode(payload) {
 			var req_command = reqList[idx];
 			var pureNumber = [];
 			var formateStrParts = [];
-
+		
 			req_command.split('.').forEach(function(part) {
 				if (/^[0-9]+$/.test(part)) {
 					// padStart ES5 兼容
@@ -61,17 +61,17 @@ function milesightDeviceEncode(payload) {
 					formateStrParts.push(part);
 				}
 			});
-
+		
 			var formateStr = formateStrParts.join('.');
 			var hexString = cmdMap()[formateStr];
-
+		
 			if (hexString && hexString.indexOf('xx') !== -1) {
 				var i = 0;
 				hexString = hexString.replace(/xx/g, function() {
 					return pureNumber[i++];
 				});
 			}
-
+		
 			if (hexString) {
 				var length = hexString.length / 2;
 				buffer.writeUInt8(0xef);
@@ -134,10 +134,10 @@ function milesightDeviceEncode(payload) {
 		buffer.writeHexString(payload.product_sn, 8);
 		encoded = encoded.concat(buffer.toBytes());
 	}
-	//0xd9
+	//0xd4
 	if ('oem_id' in payload) {
 		var buffer = new Buffer();
-		buffer.writeUInt8(0xd9);
+		buffer.writeUInt8(0xd4);
 		buffer.writeHexString(payload.oem_id, 2);
 		encoded = encoded.concat(buffer.toBytes());
 	}
@@ -822,59 +822,81 @@ function milesightDeviceEncode(payload) {
 		var buffer = new Buffer();
 		buffer.writeUInt8(0x64);
 		var bitOptions = 0;
-		if (payload.mode_enable == 1) {
-			// heat
-			bitOptions |= 1 << 0;
+		if (RAW_VALUE == 0x00) {
+			// 0：disable, 1：enable
+			bitOptions |= payload.mode_enable.heat << 0;
 
-			// em heat
-			bitOptions |= 1 << 1;
+			// 0：disable, 1：enable
+			bitOptions |= payload.mode_enable.em_heat << 1;
 
-			// cool
-			bitOptions |= 1 << 2;
+			// 0：disable, 1：enable
+			bitOptions |= payload.mode_enable.cool << 2;
 
-			// auto
-			bitOptions |= 1 << 3;
-		} else if (payload.mode_enable == 2) {
-			// heat
-			bitOptions |= 1 << 0;
+			// 0：disable, 1：enable
+			bitOptions |= payload.mode_enable.auto << 3;
 
-			// cool
-			bitOptions |= 1 << 2;
+			// 0：disable, 1：enable
+			bitOptions |= payload.mode_enable.dehumidity << 4;
 
-			// auto
-			bitOptions |= 1 << 3;
-		} else if (payload.mode_enable == 3) {
-			// heat
-			bitOptions |= 1 << 0;
-		} else if (payload.mode_enable == 4) {
-			// cool
-			bitOptions |= 1 << 2;
-		} else if (payload.mode_enable == 5) {
-			// heat
-			bitOptions |= 1 << 0;
+			// 0：disable, 1：enable
+			bitOptions |= payload.mode_enable.ventilation << 5;
 
-			// cool
-			bitOptions |= 1 << 2;
-		} else if (payload.mode_enable == 6) {
-			// heat
-			bitOptions |= 1 << 0;
-
-			// em heat
-			bitOptions |= 1 << 1;
-
-			// cool
-			bitOptions |= 1 << 2;
-
-			// auto
-			bitOptions |= 1 << 3;
-
-			// dehumidify
-			bitOptions |= 1 << 4;
-
-			// ventilation
-			bitOptions |= 1 << 5;
+			bitOptions |= payload.mode_enable.reserved << 6;
 		} else {
-			throw new Error('Invalid mode_enable: ' + payload.mode_enable);
+			if (payload.mode_enable == 1) {
+				// heat
+				bitOptions |= 1 << 0;
+
+				// em heat
+				bitOptions |= 1 << 1;
+
+				// cool
+				bitOptions |= 1 << 2;
+
+				// auto
+				bitOptions |= 1 << 3;
+			} else if (payload.mode_enable == 2) {
+				// heat
+				bitOptions |= 1 << 0;
+
+				// cool
+				bitOptions |= 1 << 2;
+
+				// auto
+				bitOptions |= 1 << 3;
+			} else if (payload.mode_enable == 3) {
+				// heat
+				bitOptions |= 1 << 0;
+			} else if (payload.mode_enable == 4) {
+				// cool
+				bitOptions |= 1 << 2;
+			} else if (payload.mode_enable == 5) {
+				// heat
+				bitOptions |= 1 << 0;
+
+				// cool
+				bitOptions |= 1 << 2;
+			} else if (payload.mode_enable == 6) {
+				// heat
+				bitOptions |= 1 << 0;
+
+				// em heat
+				bitOptions |= 1 << 1;
+
+				// cool
+				bitOptions |= 1 << 2;
+
+				// auto
+				bitOptions |= 1 << 3;
+
+				// dehumidify
+				bitOptions |= 1 << 4;
+
+				// ventilation
+				bitOptions |= 1 << 5;
+			} else {
+				throw new Error('Invalid mode_enable: ' + payload.mode_enable);
+			}
 		}
 
 		buffer.writeUInt8(bitOptions);
@@ -2082,12 +2104,14 @@ function isValid(value) {
 function hasPath(obj, path) {
 	var parts = path.split('.');
 	var current = obj;
+
 	for (var i = 0; i < parts.length; i++) {
 	  	if (!current || !(parts[i] in current)) {
 			return false;
 	  	}
 	  	current = current[parts[i]];
 	}
+
 	return true;
 }
 
@@ -2241,7 +2265,7 @@ function cmdMap() {
 		  "product_pn": "dd",
 		  "product_sn": "db",
 		  "version": "da",
-		  "oem_id": "d9",
+		  "oem_id": "d4",
 		  "device_status": "c8",
 		  "product_frequency_band": "d8",
 		  "device_time": "b9",

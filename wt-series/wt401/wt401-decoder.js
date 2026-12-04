@@ -83,7 +83,7 @@ function milesightDeviceDecode(bytes) {
 				decoded.version.hardware_version = readHardwareVersion(readBytes(bytes, counterObj, 2));
 				decoded.version.firmware_version = readFirmwareVersion(readBytes(bytes, counterObj, 6));
 				break;
-			case 0xd9:
+			case 0xd4:
 				decoded.oem_id = readHexString(bytes, counterObj, 2);
 				break;
 			case 0xc8:
@@ -487,33 +487,51 @@ function milesightDeviceDecode(bytes) {
 				}
 				break;
 			case 0x64:
-				var bitOptions = readUInt8(bytes, counterObj, 1);
-				// 0：disable, 1：enable
-				heat = extractBits(bitOptions, 0, 1);
-				// 0：disable, 1：enable
-				em_heat = extractBits(bitOptions, 1, 2);
-				// 0：disable, 1：enable
-				cool = extractBits(bitOptions, 2, 3);
-				// 0：disable, 1：enable
-				auto = extractBits(bitOptions, 3, 4);
-				// 0：disable, 1：enable
-				dehumidity = extractBits(bitOptions, 4, 5);
-				// 0：disable, 1：enable
-				ventilation = extractBits(bitOptions, 5, 6);
-				if (heat && em_heat && cool && auto && !dehumidity && !ventilation) {
-					decoded.mode_enable = 1;
-				} else if (heat && !em_heat && cool && auto && !dehumidity && !ventilation) {
-					decoded.mode_enable = 2;
-				} else if (heat && !em_heat && !cool && !auto && !dehumidity && !ventilation) {
-					decoded.mode_enable = 3;
-				} else if (!heat && !em_heat && cool && !auto && !dehumidity && !ventilation) {
-					decoded.mode_enable = 4;
-				} else if (heat && !em_heat && cool && !auto && !dehumidity && !ventilation) {
-					decoded.mode_enable = 5;
-				} else if (heat && em_heat && cool && auto && dehumidity && ventilation) {
-					decoded.mode_enable = 6;
+				if (RAW_VALUE == 0x00) {
+					decoded.mode_enable = decoded.mode_enable || {};
+					var bitOptions = readUInt8(bytes, counterObj, 1);
+					// 0：disable, 1：enable
+					decoded.mode_enable.heat = extractBits(bitOptions, 0, 1);
+					// 0：disable, 1：enable
+					decoded.mode_enable.em_heat = extractBits(bitOptions, 1, 2);
+					// 0：disable, 1：enable
+					decoded.mode_enable.cool = extractBits(bitOptions, 2, 3);
+					// 0：disable, 1：enable
+					decoded.mode_enable.auto = extractBits(bitOptions, 3, 4);
+					// 0：disable, 1：enable
+					decoded.mode_enable.dehumidity = extractBits(bitOptions, 4, 5);
+					// 0：disable, 1：enable
+					decoded.mode_enable.ventilation = extractBits(bitOptions, 5, 6);
+					decoded.mode_enable.reserved = extractBits(bitOptions, 6, 8);
 				} else {
-					decoded.mode_enable = 256;
+					var bitOptions = readUInt8(bytes, counterObj, 1);
+					// 0：disable, 1：enable
+					heat = extractBits(bitOptions, 0, 1);
+					// 0：disable, 1：enable
+					em_heat = extractBits(bitOptions, 1, 2);
+					// 0：disable, 1：enable
+					cool = extractBits(bitOptions, 2, 3);
+					// 0：disable, 1：enable
+					auto = extractBits(bitOptions, 3, 4);
+					// 0：disable, 1：enable
+					dehumidity = extractBits(bitOptions, 4, 5);
+					// 0：disable, 1：enable
+					ventilation = extractBits(bitOptions, 5, 6);
+					if (heat && em_heat && cool && auto && !dehumidity && !ventilation) {
+						decoded.mode_enable = 1;
+					} else if (heat && !em_heat && cool && auto && !dehumidity && !ventilation) {
+						decoded.mode_enable = 2;
+					} else if (heat && !em_heat && !cool && !auto && !dehumidity && !ventilation) {
+						decoded.mode_enable = 3;
+					} else if (!heat && !em_heat && cool && !auto && !dehumidity && !ventilation) {
+						decoded.mode_enable = 4;
+					} else if (heat && !em_heat && cool && !auto && !dehumidity && !ventilation) {
+						decoded.mode_enable = 5;
+					} else if (heat && em_heat && cool && auto && dehumidity && ventilation) {
+						decoded.mode_enable = 6;
+					} else {
+						decoded.mode_enable = 256;
+					}
 				}
 				break;
 			case 0x88:
@@ -1201,6 +1219,7 @@ function extractBits(byte, startBit, endBit) {
 	if (startBit >= endBit) {
 	  throw new Error("invalid bit range");
 	}
+
 	var width = endBit - startBit;
 	var mask = (1 << width) - 1;
 	return (byte >>> startBit) & mask;
@@ -1275,12 +1294,14 @@ function readCommand(allBytes, counterObj, end) {
 function hasPath(obj, path) {
 	var parts = path.split('.');
 	var current = obj;
+
 	for (var i = 0; i < parts.length; i++) {
 	  	if (!current || !(parts[i] in current)) {
 			return false;
 	  	}
 	  	current = current[parts[i]];
 	}
+
 	return true;
 }
 
@@ -1379,6 +1400,7 @@ function getAllLeafPaths(obj, prefix) {
 		  var newPath = path ? (path + "." + index) : String(index);
 		  recurse(item, newPath);
 		});
+
 	  } else if (typeof current === 'object' && current !== null) {
 		for (var key in current) {
 		  if (Object.prototype.hasOwnProperty.call(current, key)) {
@@ -1386,6 +1408,7 @@ function getAllLeafPaths(obj, prefix) {
 			recurse(current[key], newPath);
 		  }
 		}
+
 	  } else {
 		paths.push(path);
 	  }
@@ -1394,6 +1417,24 @@ function getAllLeafPaths(obj, prefix) {
 	recurse(obj, "");
 	return paths;
 
+}
+
+function isNumeric(value) {
+    if (typeof value === "number") {
+        return isFinite(value);
+    }
+
+    if (typeof value !== "string") {
+        return false;
+    }
+
+    value = value.trim();
+
+    if (value === "") {
+        return false;
+    }
+
+    return !isNaN(Number(value));
 }
 
 function isInteger(str) {
@@ -1491,7 +1532,7 @@ function cmdMap() {
 		  "dd": "product_pn",
 		  "db": "product_sn",
 		  "da": "version",
-		  "d9": "oem_id",
+		  "d4": "oem_id",
 		  "c8": "device_status",
 		  "d8": "product_frequency_band",
 		  "b9": "device_time",
@@ -1763,9 +1804,11 @@ function processTemperature(decoded) {
 			var unitName = allTemperatureProperties[newPropertyId].unitName;
 			var constant = unitName == 'K' || unitName == 'K/min' ? 0 : 32;
 			if (hasPath(decoded, propertyId)) {
-				setPath(decoded, fahrenheitProperty,  Number((getPath(decoded, propertyId) * 1.8 + constant).toFixed(allTemperatureProperties[newPropertyId].precision)));
-				setPath(decoded, celsiusProperty,  Number(getPath(decoded, propertyId).toFixed(allTemperatureProperties[newPropertyId].precision)));
-				removePath(decoded, propertyId);
+                if (isNumeric(getPath(decoded, propertyId))) {
+				    setPath(decoded, fahrenheitProperty,  Number((getPath(decoded, propertyId) * 1.8 + constant).toFixed(allTemperatureProperties[newPropertyId].precision)));
+				    setPath(decoded, celsiusProperty,  Number(getPath(decoded, propertyId).toFixed(allTemperatureProperties[newPropertyId].precision)));
+				    removePath(decoded, propertyId);
+                }
 			}
 		}
 	}
