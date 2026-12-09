@@ -1,6 +1,6 @@
 # Ambience Monitoring Sensor - AM103L
 
-![AM103L-v2](am103l-v2.png)
+![AM103L](am103l.png)
 
 For more detailed information, please visit [Milesight Official Website](https://www.milesight.com/iot/product/lorawan-sensor/am103-am103l)
 
