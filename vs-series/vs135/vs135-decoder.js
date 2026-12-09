@@ -32,6 +32,9 @@ var period_chns = [0x05, 0x08, 0x0b, 0x0e];
 var child_total_in_chns = [0x11, 0x14, 0x17, 0x1a];
 var child_total_out_chns = [0x12, 0x15, 0x18, 0x1b];
 var child_period_chns = [0x13, 0x16, 0x19, 0x1c];
+var staff_total_in_chns = [0x21, 0x24, 0x27, 0x2a];
+var staff_total_out_chns = [0x22, 0x25, 0x28, 0x2b];
+var staff_period_chns = [0x23, 0x26, 0x29, 0x2c];
 
 function milesightDeviceDecode(bytes) {
     var decoded = {};
@@ -77,6 +80,12 @@ function milesightDeviceDecode(bytes) {
             decoded[child_total_in_name + "_child_total_in"] = readUInt32LE(bytes.slice(i, i + 4));
             i += 4;
         }
+        // LINE TOTAL IN (staff)
+        else if (includes(staff_total_in_chns, channel_id) && channel_type === 0xd2) {
+            var staff_total_in_name = "line_" + ((channel_id - staff_total_in_chns[0]) / 3 + 1);
+            decoded[staff_total_in_name + "_staff_total_in"] = readUInt32LE(bytes.slice(i, i + 4));
+            i += 4;
+        }
         // LINE TOTAL OUT
         else if (includes(total_out_chns, channel_id) && channel_type === 0xd2) {
             var channel_out_name = "line_" + ((channel_id - total_out_chns[0]) / 3 + 1);
@@ -87,6 +96,12 @@ function milesightDeviceDecode(bytes) {
         else if (includes(child_total_out_chns, channel_id) && channel_type === 0xd2) {
             var child_total_out_name = "line_" + ((channel_id - child_total_out_chns[0]) / 3 + 1);
             decoded[child_total_out_name + "_child_total_out"] = readUInt32LE(bytes.slice(i, i + 4));
+            i += 4;
+        }
+        // LINE TOTAL OUT (staff)
+        else if (includes(staff_total_out_chns, channel_id) && channel_type === 0xd2) {
+            var staff_total_out_name = "line_" + ((channel_id - staff_total_out_chns[0]) / 3 + 1);
+            decoded[staff_total_out_name + "_staff_total_out"] = readUInt32LE(bytes.slice(i, i + 4));
             i += 4;
         }
         // LINE PERIOD
@@ -101,6 +116,13 @@ function milesightDeviceDecode(bytes) {
             var child_period_name = "line_" + ((channel_id - child_period_chns[0]) / 3 + 1);
             decoded[child_period_name + "_child_period_in"] = readUInt16LE(bytes.slice(i, i + 2));
             decoded[child_period_name + "_child_period_out"] = readUInt16LE(bytes.slice(i + 2, i + 4));
+            i += 4;
+        }
+        // LINE PERIOD (staff)
+        else if (includes(staff_period_chns, channel_id) && channel_type === 0xcc) {
+            var staff_period_name = "line_" + ((channel_id - staff_period_chns[0]) / 3 + 1);
+            decoded[staff_period_name + "_staff_period_in"] = readUInt16LE(bytes.slice(i, i + 2));
+            decoded[staff_period_name + "_staff_period_out"] = readUInt16LE(bytes.slice(i + 2, i + 4));
             i += 4;
         }
         // REGION COUNT
@@ -119,6 +141,14 @@ function milesightDeviceDecode(bytes) {
             decoded.region_4_child_count = readUInt8(bytes[i + 3]);
             i += 4;
         }
+        // REGION COUNT (staff)
+        else if (channel_id === 0x2d && channel_type === 0xe3) {
+            decoded.region_1_staff_count = readUInt8(bytes[i]);
+            decoded.region_2_staff_count = readUInt8(bytes[i + 1]);
+            decoded.region_3_staff_count = readUInt8(bytes[i + 2]);
+            decoded.region_4_staff_count = readUInt8(bytes[i + 3]);
+            i += 4;
+        }
         // REGION DWELL TIME
         else if (channel_id === 0x10 && channel_type === 0xe4) {
             var dwell_channel_name = "region_" + bytes[i];
@@ -131,6 +161,13 @@ function milesightDeviceDecode(bytes) {
             var child_dwell_channel_name = "region_" + bytes[i];
             decoded[child_dwell_channel_name + "_child_avg_dwell"] = readUInt16LE(bytes.slice(i + 1, i + 3));
             decoded[child_dwell_channel_name + "_child_max_dwell"] = readUInt16LE(bytes.slice(i + 3, i + 5));
+            i += 5;
+        }
+        // REGION DWELL TIME (staff)
+        else if (channel_id === 0x2e && channel_type === 0xe4) {
+            var staff_dwell_channel_name = "region_" + bytes[i];
+            decoded[staff_dwell_channel_name + "_staff_avg_dwell"] = readUInt16LE(bytes.slice(i + 1, i + 3));
+            decoded[staff_dwell_channel_name + "_staff_max_dwell"] = readUInt16LE(bytes.slice(i + 3, i + 5));
             i += 5;
         }
         // ALARM
@@ -469,6 +506,62 @@ function readHistory(bytes, offset) {
         var child_max_dwell_region = readUInt8(bytes[i + 5]);
         var child_max_dwell_region_name = "region_" + child_max_dwell_region + "_child_max_dwell";
         data[child_max_dwell_region_name] = readUInt16LE(bytes.slice(i + 6, i + 8));
+        i += 8;
+    } else if (data_type === 0x21) {
+        data.line_1_staff_total_in = readUInt32LE(bytes.slice(i + 5, i + 9));
+        i += 9;
+    } else if (data_type === 0x22) {
+        data.line_1_staff_total_out = readUInt32LE(bytes.slice(i + 5, i + 9));
+        i += 9;
+    } else if (data_type === 0x23) {
+        data.line_1_staff_period_in = readUInt16LE(bytes.slice(i + 5, i + 7));
+        data.line_1_staff_period_out = readUInt16LE(bytes.slice(i + 7, i + 9));
+        i += 9;
+    } else if (data_type === 0x24) {
+        data.line_2_staff_total_in = readUInt32LE(bytes.slice(i + 5, i + 9));
+        i += 9;
+    } else if (data_type === 0x25) {
+        data.line_2_staff_total_out = readUInt32LE(bytes.slice(i + 5, i + 9));
+        i += 9;
+    } else if (data_type === 0x26) {
+        data.line_2_staff_period_in = readUInt16LE(bytes.slice(i + 5, i + 7));
+        data.line_2_staff_period_out = readUInt16LE(bytes.slice(i + 7, i + 9));
+        i += 9;
+    } else if (data_type === 0x27) {
+        data.line_3_staff_total_in = readUInt32LE(bytes.slice(i + 5, i + 9));
+        i += 9;
+    } else if (data_type === 0x28) {
+        data.line_3_staff_total_out = readUInt32LE(bytes.slice(i + 5, i + 9));
+        i += 9;
+    } else if (data_type === 0x29) {
+        data.line_3_staff_period_in = readUInt16LE(bytes.slice(i + 5, i + 7));
+        data.line_3_staff_period_out = readUInt16LE(bytes.slice(i + 7, i + 9));
+        i += 9;
+    } else if (data_type === 0x2a) {
+        data.line_4_staff_total_in = readUInt32LE(bytes.slice(i + 5, i + 9));
+        i += 9;
+    } else if (data_type === 0x2b) {
+        data.line_4_staff_total_out = readUInt32LE(bytes.slice(i + 5, i + 9));
+        i += 9;
+    } else if (data_type === 0x2c) {
+        data.line_4_staff_period_in = readUInt16LE(bytes.slice(i + 5, i + 7));
+        data.line_4_staff_period_out = readUInt16LE(bytes.slice(i + 7, i + 9));
+        i += 9;
+    } else if (data_type === 0x2d) {
+        data.region_1_staff_count = readUInt8(bytes[i + 5]);
+        data.region_2_staff_count = readUInt8(bytes[i + 6]);
+        data.region_3_staff_count = readUInt8(bytes[i + 7]);
+        data.region_4_staff_count = readUInt8(bytes[i + 8]);
+        i += 9;
+    } else if (data_type === 0x2e) {
+        var staff_avg_dwell_region = readUInt8(bytes[i + 5]);
+        var staff_avg_dwell_region_name = "region_" + staff_avg_dwell_region + "_staff_avg_dwell";
+        data[staff_avg_dwell_region_name] = readUInt16LE(bytes.slice(i + 6, i + 8));
+        i += 8;
+    } else if (data_type === 0x5c) {
+        var staff_max_dwell_region = readUInt8(bytes[i + 5]);
+        var staff_max_dwell_region_name = "region_" + staff_max_dwell_region + "_staff_max_dwell";
+        data[staff_max_dwell_region_name] = readUInt16LE(bytes.slice(i + 6, i + 8));
         i += 8;
     }
 
