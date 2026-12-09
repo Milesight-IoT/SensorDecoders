@@ -1,8 +1,6 @@
 # Ambience Monitoring Sensor - AM103
 
-|        AM103        |       AM103 (WARNING)       |       AM103 (ALARM)       |
-| :-----------------: | :-------------------------: | :-----------------------: |
-| ![AM103](am103.png) | ![AM103](am103-warning.png) | ![AM103](am103-alarm.png) |
+![AM103](am103.png)
 
 For more detailed information, please visit [Milesight Official Website](https://www.milesight.com/iot/product/lorawan-sensor/am103-am103l)
 
