@@ -307,17 +307,6 @@ function milesightDeviceDecode(bytes) {
 					decoded.collection_interval.minutes_of_time = readUInt16LE(bytes, counterObj, 2);
 				}
 				break;
-			case 0x61:
-				decoded.ntc_collection_interval = decoded.ntc_collection_interval || {};
-				// 0: Second, 1: Min
-				decoded.ntc_collection_interval.unit = readUInt8(bytes, counterObj, 1);
-				if (undefined == 0x00) {
-					decoded.ntc_collection_interval.seconds_of_time = readUInt16LE(bytes, counterObj, 2);
-				}
-				if (undefined == 0x01) {
-					decoded.ntc_collection_interval.minutes_of_time = readUInt16LE(bytes, counterObj, 2);
-				}
-				break;
 			case 0x62:
 				decoded.reporting_interval = decoded.reporting_interval || {};
 				// 0: Second, 1: Min
@@ -1810,7 +1799,6 @@ function cmdMap() {
 	return {
 		  "10": "relay_status",
 		  "60": "collection_interval",
-		  "61": "ntc_collection_interval",
 		  "62": "reporting_interval",
 		  "63": "temperature_unit",
 		  "64": "mode_enable",
@@ -1847,8 +1835,6 @@ function cmdMap() {
 		  "99": "threshold_alarm_cfg",
 		  "6000": "collection_interval.seconds_of_time",
 		  "6001": "collection_interval.minutes_of_time",
-		  "6100": "ntc_collection_interval.seconds_of_time",
-		  "6101": "ntc_collection_interval.minutes_of_time",
 		  "6200": "reporting_interval.seconds_of_time",
 		  "6201": "reporting_interval.minutes_of_time",
 		  "7100": "temp_ctl_dehumi_cfg.enable",

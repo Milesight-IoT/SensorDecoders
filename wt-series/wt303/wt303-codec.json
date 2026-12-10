@@ -4585,67 +4585,6 @@
             "bacnet_unit_type": "UNITS_NO_UNITS"
         },
         {
-            "id": "ntc_collection_interval.minutes_of_time",
-            "name": "NTC Collecting Interval(NTC Collecting Interval)",
-            "value": "1",
-            "unit": "min",
-            "access_mode": "RW",
-            "data_type": "NUMBER",
-            "value_type": "UINT16",
-            "range": [
-                1,
-                1440
-            ],
-            "bacnet_type": "analog_value_object",
-            "bacnet_unit_type_id": 72,
-            "bacnet_unit_type": "UNITS_MINUTES",
-            "reference": [
-                "ntc_collection_interval.unit"
-            ]
-        },
-        {
-            "id": "ntc_collection_interval.seconds_of_time",
-            "name": "NTC Collecting Interval(NTC Collecting Interval)",
-            "value": "30",
-            "unit": "s",
-            "access_mode": "RW",
-            "data_type": "NUMBER",
-            "value_type": "UINT16",
-            "range": [
-                10,
-                3600
-            ],
-            "bacnet_type": "analog_value_object",
-            "bacnet_unit_type_id": 73,
-            "bacnet_unit_type": "UNITS_SECONDS",
-            "reference": [
-                "ntc_collection_interval.unit"
-            ]
-        },
-        {
-            "id": "ntc_collection_interval.unit",
-            "name": "NTC Collecting Interval Unit(NTC Collecting Interval)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "ENUM",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Second"
-                },
-                {
-                    "value": 1,
-                    "name": "Min"
-                }
-            ],
-            "bacnet_type": "multistate_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": []
-        },
-        {
             "id": "ntc_temperature_alarm.type",
             "name": "Alarm Type(NTC Temperature Alarm)",
             "value": "",

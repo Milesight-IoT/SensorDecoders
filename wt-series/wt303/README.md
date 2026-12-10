@@ -50,10 +50,6 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | Collecting Interval Unit | 0x60 | 2 | rw | 0 |  | 0: Second<br>1: Min |
 | Collecting Interval | 0x60 | 3 | rw | 30 | 10 - 3600 |  |
 | Collecting Interval | 0x60 | 3 | rw | 1 | 1 - 1440 |  |
-| NTC Collecting Interval | 0x61 | 1 | rw |  |  |  |
-| NTC Collecting Interval Unit | 0x61 | 2 | rw | 0 |  | 0: Second<br>1: Min |
-| NTC Collecting Interval | 0x61 | 3 | rw | 30 | 10 - 3600 |  |
-| NTC Collecting Interval | 0x61 | 3 | rw | 1 | 1 - 1440 |  |
 | Reporting Interval | 0x62 | 1 | rw |  |  |  |
 | Reporting Interval Unit | 0x62 | 2 | rw | 1 |  | 0: Second<br>1: Min |
 | Reporting Interval | 0x62 | 3 | rw | 600 | 10 - 64800 |  |

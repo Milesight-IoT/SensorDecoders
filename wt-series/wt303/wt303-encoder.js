@@ -501,12 +501,6 @@ function milesightDeviceEncode(payload) {
 		}
 		encoded = encoded.concat(buffer.toBytes());
 	}
-	//0x61
-	if ('ntc_collection_interval' in payload) {
-		var buffer = new Buffer();
-		buffer.writeUInt8(0x61);
-		encoded = encoded.concat(buffer.toBytes());
-	}
 	//0x62
 	if ('reporting_interval' in payload) {
 		var buffer = new Buffer();
@@ -3283,9 +3277,6 @@ function cmdMap() {
 		  "collection_interval": "60",
 		  "collection_interval.seconds_of_time": "6000",
 		  "collection_interval.minutes_of_time": "6001",
-		  "ntc_collection_interval": "61",
-		  "ntc_collection_interval.seconds_of_time": "6100",
-		  "ntc_collection_interval.minutes_of_time": "6101",
 		  "reporting_interval": "62",
 		  "reporting_interval.seconds_of_time": "6200",
 		  "reporting_interval.minutes_of_time": "6201",
