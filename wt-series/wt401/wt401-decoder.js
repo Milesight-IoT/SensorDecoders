@@ -93,8 +93,8 @@ function milesightDeviceDecode(bytes) {
 				// 0：Off, 1：On
 				decoded.device_status = readUInt8(bytes, counterObj, 1);
 				break;
-			case 0xd8:
-				decoded.product_frequency_band = readString(bytes, counterObj, 16);
+			case 0xbf:
+				decoded.reset = readOnlyCommand(bytes, counterObj, 0);
 				break;
 			case 0xb9:
 				decoded.device_time = decoded.device_time || {};
@@ -172,6 +172,15 @@ function milesightDeviceDecode(bytes) {
 					pair_addr_item.type = readUInt8(bytes, counterObj, 1);
 					pair_addr_item.mac = readHexString(bytes, counterObj, 6);
 				}
+				if (ble_configuration_settings_command == 0x08) {
+					decoded.ble_configuration_settings.local_info = decoded.ble_configuration_settings.local_info || {};
+					// 0：public, 1：private
+					decoded.ble_configuration_settings.local_info.type = readUInt8(bytes, counterObj, 1);
+					decoded.ble_configuration_settings.local_info.addr = readHexString(bytes, counterObj, 6);
+					decoded.ble_configuration_settings.local_info.mac = readHexString(bytes, counterObj, 8);
+					decoded.ble_configuration_settings.local_info.name_length = readUInt8(bytes, counterObj, 1);
+					decoded.ble_configuration_settings.local_info.name = readString(bytes, counterObj, decoded.ble_configuration_settings.local_info.name_length);
+				}
 				break;
 			case 0xba:
 				decoded.ble_new_event = decoded.ble_new_event || [];
@@ -182,6 +191,11 @@ function milesightDeviceDecode(bytes) {
 				// 0: Not paired, 1: Paired, 2: Disconnected
 				ble_new_event_item.status = readUInt8(bytes, counterObj, 1);
 				ble_new_event_item.mac = readHexString(bytes, counterObj, 8);
+				break;
+			case 0xb4:
+				decoded.ble_server = decoded.ble_server || {};
+				// 0：Reset BLE Name , 1：Cancel Pairing, 2：Trigger Pairing
+				decoded.ble_server.type = readUInt8(bytes, counterObj, 1);
 				break;
 			case 0x00:
 				decoded.battery = readUInt8(bytes, counterObj, 1);
@@ -1562,7 +1576,7 @@ function cmdMap() {
 		  "d9": "odm_id",
 		  "d4": "oem_id",
 		  "c8": "device_status",
-		  "d8": "product_frequency_band",
+		  "bf": "reset",
 		  "b9": "device_time",
 		  "b8": "battery_info",
 		  "cd": "ble_configuration_settings",
@@ -1577,8 +1591,10 @@ function cmdMap() {
 		  "cd02xx": "ble_configuration_settings.pair_mac._item",
 		  "cd03": "ble_configuration_settings.pair_addr",
 		  "cd03xx": "ble_configuration_settings.pair_addr._item",
+		  "cd08": "ble_configuration_settings.local_info",
 		  "ba": "ble_new_event",
 		  "baxx": "ble_new_event._item",
+		  "b4": "ble_server",
 		  "00": "battery",
 		  "01": "temperature",
 		  "02": "humidity",
