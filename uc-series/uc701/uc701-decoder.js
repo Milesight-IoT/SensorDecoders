@@ -1228,10 +1228,6 @@ function milesightDeviceDecode(bytes) {
 					// 0: NONE, 1: XIAOMI/TCL, 2: SHINCO/SAMSUNG/ELECTROLUX, 3: WHIRLPOOL/BOSCH/AIRWELL, 4: FUJITSU/McQUAY, 5: TRUMA
 					decoded.infrared_learn.predefine_brand = readUInt8(bytes, counterObj, 1);
 				}
-				if (infrared_learn_command == 0x04) {
-					// 0: No infrared format packet, 1: Infrared format package already exists
-					decoded.infrared_learn.package_status = readUInt8(bytes, counterObj, 1);
-				}
 				break;
 			case 0x88:
 				decoded.internal_sensor_settings = decoded.internal_sensor_settings || {};
@@ -1919,7 +1915,6 @@ function cmdMap() {
 		  "8601": "infrared_learn.findnext_max",
 		  "8602": "infrared_learn.findnext",
 		  "8603": "infrared_learn.predefine_brand",
-		  "8604": "infrared_learn.package_status",
 		  "8800": "internal_sensor_settings.name1",
 		  "8801": "internal_sensor_settings.name2",
 		  "8802": "internal_sensor_settings.name3",
