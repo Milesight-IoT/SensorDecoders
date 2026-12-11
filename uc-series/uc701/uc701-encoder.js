@@ -2352,6 +2352,16 @@ function milesightDeviceEncode(payload) {
 			// 0: NONE, 1: XIAOMI/TCL, 2: SHINCO/SAMSUNG/ELECTROLUX, 3: WHIRLPOOL/BOSCH/AIRWELL, 4: FUJITSU/McQUAY, 5: TRUMA
 			buffer.writeUInt8(payload.infrared_learn.predefine_brand);
 		}
+		if (isValid(payload.infrared_learn.package_status)) {
+			buffer.writeUInt8(0x86);
+			// 0: No infrared format packet, 1: Infrared format package already exists
+			buffer.writeUInt8(0x04);
+			if ([0, 1].indexOf(payload.infrared_learn.package_status) === -1) {
+				throw oneOfError('infrared_learn.package_status', [0, 1]);
+			}
+			// 0: No infrared format packet, 1: Infrared format package already exists
+			buffer.writeUInt8(payload.infrared_learn.package_status);
+		}
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0x88
@@ -3505,6 +3515,7 @@ function cmdMap() {
 		  "infrared_learn.findnext_max": "8601",
 		  "infrared_learn.findnext": "8602",
 		  "infrared_learn.predefine_brand": "8603",
+		  "infrared_learn.package_status": "8604",
 		  "internal_sensor_settings": "88",
 		  "internal_sensor_settings.name1": "8800",
 		  "internal_sensor_settings.name2": "8801",
