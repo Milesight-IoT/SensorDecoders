@@ -1906,29 +1906,6 @@
             ]
         },
         {
-            "id": "infrared_learn.package_status",
-            "name": "Infrared Package Status(Infrared Learn)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "R",
-            "data_type": "ENUM",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "No infrared format packet"
-                },
-                {
-                    "value": 1,
-                    "name": "Infrared format package already exists"
-                }
-            ],
-            "bacnet_type": "multistate_input_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": []
-        },
-        {
             "id": "infrared_learn.predefine_brand",
             "name": "Predefine Brand(Infrared Learn)",
             "value": "0",

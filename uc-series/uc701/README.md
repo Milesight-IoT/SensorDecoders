@@ -342,7 +342,6 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | Findnext Max | 0x86 | 2 | r | 1 | 1 - 20 |  |
 | Findnext | 0x86 | 2 | rw | 1 | 1 - 20 |  |
 | Predefine Brand | 0x86 | 2 | rw | 0 |  | 0: NONE<br>1: XIAOMI/TCL<br>2: SHINCO/SAMSUNG/ELECTROLUX<br>3: WHIRLPOOL/BOSCH/AIRWELL<br>4: FUJITSU/McQUAY<br>5: TRUMA |
-| Infrared Package Status | 0x86 | 2 | r | 0 |  | 0: No infrared format packet<br>1: Infrared format package already exists |
 | Internal Temperature Sensor Setting | 0x88 | 1 | rw |  |  |  |
 | Sub-command | 0x88 | 2 | rw | 0 |  |  |
 | Name(prefix6) | 0x88 | 7 | rw | built- |  |  |
