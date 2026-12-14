@@ -3726,7 +3726,7 @@
             "id": "window_opening_detection_settings.celsius_difference_in_temperature",
             "name": "Celsius Temperature Change(Open Window Detection)",
             "value": "3",
-            "unit": "K",
+            "unit": "ΔK",
             "access_mode": "RW",
             "data_type": "NUMBER",
             "value_type": "FLOAT",
