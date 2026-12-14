@@ -5,6 +5,12 @@
  *
  * @product UC300
  */
+
+// Chirpstack v4
+function encodeDownlink(input) {
+    return { bytes: milesightDeviceEncode(input.data) };
+}
+
 function decodeUplink(buffer) {
     if (typeof buffer === "string") {
         buffer = Buffer.from(buffer.replace(/\s/g, ""), "hex");
@@ -342,21 +348,6 @@ const decodePeriodReport = (reader) => {
         sin,
     };
 };
-
-// Chirpstack v4
-function encodeDownlink(input) {
-    return { bytes: milesightDeviceEncode(input.data) };
-}
-
-// Chirpstack v3
-function Encode(fPort, obj) {
-    return milesightDeviceEncode(obj);
-}
-
-// The Things Network
-function Encoder(obj, port) {
-    return milesightDeviceEncode(obj);
-}
 
 function milesightDeviceEncode(payload) {
     if (payload && payload.cmd === "firmware_upgrade") {
