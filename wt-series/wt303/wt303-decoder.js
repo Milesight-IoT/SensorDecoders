@@ -370,7 +370,7 @@ function milesightDeviceDecode(bytes) {
 				decoded.system_status = readUInt8(bytes, counterObj, 1);
 				break;
 			case 0x64:
-				// 7: Ventilation, Heat, Cool, 3: Ventilation, Heat, 5: Ventilation, Cool
+				// 7: Ventilation、Heat、Cool, 3: Ventilation、Heat, 5: Ventilation、Cool
 				decoded.mode_enable = readUInt8(bytes, counterObj, 1);
 				break;
 			case 0x68:
@@ -850,7 +850,7 @@ function milesightDeviceDecode(bytes) {
 				}
 				break;
 			case 0x9e:
-				// 0: Four-pipe, Two-wire Valve+Three-speeds Fan, 1: Two-pipe, Two-wire Valve+Three-speeds Fan, 2: Two-pipe, Three-wire Valve+Three-speeds Fan
+				// 0: Four-pipe、Two-wire Valve+Three-speeds Fan, 1: Two-pipe、Two-wire Valve+Three-speeds Fan, 2: Two-pipe、Three-wire Valve+Three-speeds Fan
 				decoded.interface_type_cfg = readUInt8(bytes, counterObj, 1);
 				break;
 			case 0x8e:
@@ -1567,14 +1567,17 @@ function readHexStringLE(allBytes, counterObj, end) {
 }
 
 function extractBits(byte, startBit, endBit) {
-	if (byte < 0 || byte > 0xffff) {
-	  throw new Error("byte must be in range 0..65535");
+	if (byte < 0 || byte > 0xffffffff) {
+	  throw new Error("byte must be in range 0..4294967295");
 	}
 	if (startBit >= endBit) {
 	  throw new Error("invalid bit range");
 	}
 
 	var width = endBit - startBit;
+	if (width >= 32) {
+	  return byte >>> startBit;
+	}
 	var mask = (1 << width) - 1;
 	return (byte >>> startBit) & mask;
 }
@@ -2309,11 +2312,13 @@ function processTemperature(decoded) {
 			var fahrenheitProperty = convertName(propertyId, 'fahrenheit');
 			var celsiusProperty = convertName(propertyId, 'celsius');
 			var unitName = allTemperatureProperties[newPropertyId].unitName;
-			var constant = unitName == 'K' ? 0 : 32;
+			var constant = unitName == 'K' || unitName == 'K/min' ? 0 : 32;
 			if (hasPath(decoded, propertyId)) {
-				setPath(decoded, fahrenheitProperty,  Number((getPath(decoded, propertyId) * 1.8 + constant).toFixed(allTemperatureProperties[newPropertyId].precision)));
-				setPath(decoded, celsiusProperty,  Number(getPath(decoded, propertyId).toFixed(allTemperatureProperties[newPropertyId].precision)));
-				removePath(decoded, propertyId);
+                if (isNumeric(getPath(decoded, propertyId))) {
+				    setPath(decoded, fahrenheitProperty,  Number((getPath(decoded, propertyId) * 1.8 + constant).toFixed(allTemperatureProperties[newPropertyId].precision)));
+				    setPath(decoded, celsiusProperty,  Number(getPath(decoded, propertyId).toFixed(allTemperatureProperties[newPropertyId].precision)));
+				    removePath(decoded, propertyId);
+                }
 			}
 		}
 	}
