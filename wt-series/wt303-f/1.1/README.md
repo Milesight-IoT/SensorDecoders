@@ -69,7 +69,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | Timeout | 0xA7 | 2 | rw | 10 | 1 - 60 |  |
 | Device Offline Settings | 0xA7 | 2 | rw | 0 |  | 0: Keep Control<br>1: Turn Off The Control<br>2: Switch The Embedded Temperature |
 | System On/Off | 0x67 | 2 | rw | 0 |  | 0：Off<br>1：On |
-| Mode Enable | 0x64 | 2 | rw | 7 |  | 7: Ventilation<br>Heat<br>Cool<br>3: Ventilation<br>Heat<br>5: Ventilation<br>Cool |
+| Mode Enable | 0x64 | 2 | rw | 7 |  | 7: Ventilation、Heat、Cool<br>3: Ventilation、Heat<br>5: Ventilation、Cool |
 | Temperature Control Mode | 0x68 | 2 | rw | 1 |  | 0：Ventilation<br>1：Heat<br>2：Cool |
 | Target Temperature Resolution | 0x69 | 2 | rw | 0 |  | 0：0.5<br>1：1 |
 | Heating Target Temperature | 0x6B | 3 | rw | 17 | 5 - 35 |  |
@@ -282,7 +282,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | Two-pipe, Three-wire Valve+Three-speeds Fan | 0x7C | 3 | rw |  |  |  |
 | NO | 0x7C | 2 | rw | 1 |  | 1: V1/ NO<br>2: V2/ NC |
 | NC | 0x7C | 2 | rw | 2 |  | 1: V1/ NO<br>2: V2/ NC |
-| Interface Type Configuration | 0x9E | 2 | rw | 1 |  | 0: Four-pipe<br>Two-wire Valve+Three-speeds Fan<br>1: Two-pipe<br>Two-wire Valve+Three-speeds Fan<br>2: Two-pipe<br>Three-wire Valve+Three-speeds Fan |
+| Interface Type Configuration | 0x9E | 2 | rw | 1 |  | 0: Four-pipe、Two-wire Valve+Three-speeds Fan<br>1: Two-pipe、Two-wire Valve+Three-speeds Fan<br>2: Two-pipe、Three-wire Valve+Three-speeds Fan |
 | Fan Stop Settings | 0x8E | 2 | rw | 1 |  | 0: Disable<br>1: Enable |
 | DI Enable | 0x80 | 2 | rw | 0 |  | 0: Disable<br>1: Enable |
 | DI Settings | 0x81 | 1 | rw |  |  |  |
