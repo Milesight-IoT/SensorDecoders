@@ -1643,7 +1643,7 @@ function milesightDeviceEncode(payload) {
 		if ([0, 1, 2].indexOf(payload.interface_type_cfg) === -1) {
 			throw oneOfError('interface_type_cfg', [0, 1, 2]);
 		}
-		// 0: Four-pipe、Two-wire Valve+Three-speeds Fan, 1: Two-pipe、wo-wire Valve+Three-speeds Fan, 2: Two-pipe、Three-wire Valve+Three-speeds Fan
+		// 0: Four-pipe、Two-wire Valve+Three-speeds Fan, 1: Two-pipe、Two-wire Valve+Three-speeds Fan, 2: Two-pipe、Three-wire Valve+Three-speeds Fan
 		buffer.writeUInt8(payload.interface_type_cfg);
 		encoded = encoded.concat(buffer.toBytes());
 	}
