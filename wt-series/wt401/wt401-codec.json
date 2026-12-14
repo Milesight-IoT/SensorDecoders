@@ -342,7 +342,7 @@
             "id": "celsius_minimum_dead_zone",
             "name": "Celsius DeadBand",
             "value": "5",
-            "unit": "K",
+            "unit": "ΔK",
             "access_mode": "RW",
             "data_type": "NUMBER",
             "value_type": "FLOAT",
