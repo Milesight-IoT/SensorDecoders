@@ -638,7 +638,7 @@ function fetchHistory(fetch_history) {
     }
 
     var buffer;
-    if ("end_time" in fetch_history || end_time === 0) {
+    if (!("end_time" in fetch_history) || end_time === 0) {
         buffer = new Buffer(6);
         buffer.writeUInt8(0xfd);
         buffer.writeUInt8(0x6b);
