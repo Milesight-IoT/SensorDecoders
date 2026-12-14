@@ -50,7 +50,7 @@ function milesightDeviceDecode(bytes) {
         }
         // DEVICE STATUS
         else if (channel_id === 0xff && channel_type === 0x0b) {
-            decoded.device_status = readDeviceStatus(bytes[i] === 0xff ? 1 : bytes[i]);
+            decoded.device_status = readDeviceStatus(1);
             i += 1;
         }
         // LORAWAN CLASS
@@ -247,7 +247,7 @@ function handle_downlink_response(channel_type, bytes, offset) {
             offset += 2;
             break;
         case 0x3b:
-            decoded.time_sync_enable = readEnableStatus(bytes[offset]);
+            decoded.time_sync_enable = readTimeSyncEnable(bytes[offset]);
             offset += 1;
             break;
         case 0x3c:
@@ -382,6 +382,11 @@ function readYesNoStatus(status) {
 function readEnableStatus(status) {
     var status_map = { 0: "disable", 1: "enable" };
     return getValue(status_map, status);
+}
+
+function readTimeSyncEnable(type) {
+    var enable_map = { 0: "disable", 2: "enable" };
+    return getValue(enable_map, type);
 }
 
 function readTimeZone(time_zone) {
