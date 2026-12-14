@@ -1150,7 +1150,7 @@
             "id": "temperature_control_settings.celsius_tolerance",
             "name": "Celsius Target Temperature Tolerance(Temperature Control Settings)",
             "value": "1",
-            "unit": "K",
+            "unit": "ΔK",
             "access_mode": "RW",
             "data_type": "NUMBER",
             "value_type": "FLOAT",
