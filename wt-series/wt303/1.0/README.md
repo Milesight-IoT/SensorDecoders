@@ -65,7 +65,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | Timeout | 0x85 | 2 | rw | 10 | 1 - 60 |  |
 | Device Offline Settings | 0x85 | 2 | rw | 0 |  | 0: Keep Control<br>1: Turn Off The Control<br>2: Switch The Embedded Temperature |
 | System On/Off | 0x67 | 2 | rw | 0 |  | 0：Off<br>1：On |
-| Mode Enable | 0x64 | 2 | rw | 7 |  | 7: Ventilation<br>Heat<br>Cool<br>3: Ventilation<br>Heat<br>5: Ventilation<br>Cool |
+| Mode Enable | 0x64 | 2 | rw | 7 |  | 7: Ventilation、Heat、Cool<br>3: Ventilation、Heat<br>5: Ventilation、Cool |
 | Temperature Control Mode | 0x68 | 2 | rw | 1 |  | 0：Ventilation<br>1：Heat<br>2：Cool |
 | Target Temperature Resolution | 0x69 | 2 | rw | 0 |  | 0：0.5<br>1：1 |
 | Heating Target Temperature | 0x6B | 3 | rw | 17 | 5 - 35 |  |

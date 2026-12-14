@@ -897,11 +897,15 @@
             "values": [
                 {
                     "value": 0,
-                    "name": "Four-pipe"
+                    "name": "Four-pipe、Two-wire Valve+Three-speeds Fan"
                 },
                 {
                     "value": 1,
-                    "name": "Two-pipe"
+                    "name": "Two-pipe、wo-wire Valve+Three-speeds Fan"
+                },
+                {
+                    "value": 2,
+                    "name": "Two-pipe、Three-wire Valve+Three-speeds Fan"
                 }
             ],
             "bacnet_type": "multistate_value_object",
@@ -1024,11 +1028,15 @@
             "values": [
                 {
                     "value": 7,
-                    "name": "Ventilation"
+                    "name": "Ventilation、Heat、Cool"
                 },
                 {
-                    "value": 8,
-                    "name": "Unsupported Command"
+                    "value": 3,
+                    "name": "Ventilation、Heat"
+                },
+                {
+                    "value": 5,
+                    "name": "Ventilation、Cool"
                 }
             ],
             "bacnet_type": "multistate_value_object",
@@ -1254,18 +1262,24 @@
         {
             "id": "synchronize_time",
             "name": "Synchronize Time",
-            "value": "",
-            "unit": "",
             "access_mode": "W",
-            "data_type": "NUMBER",
+            "data_type": "BOOL",
             "value_type": "UINT8",
-            "range": [
-                0,
-                255
-            ],
-            "bacnet_type": "analog_output_object",
+            "unit": "",
             "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS"
+            "bacnet_unit_type": "UNITS_NO_UNITS",
+            "bacnet_type": "binary_output_object",
+            "value": "",
+            "values": [
+                {
+                    "value": 0,
+                    "name": "no"
+                },
+                {
+                    "value": 1,
+                    "name": "yes"
+                }
+            ]
         },
         {
             "id": "target_humidity_range.max",

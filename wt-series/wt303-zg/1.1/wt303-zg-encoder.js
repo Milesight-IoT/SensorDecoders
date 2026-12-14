@@ -636,7 +636,7 @@ function milesightDeviceEncode(payload) {
 		if ([7, 3, 5].indexOf(payload.mode_enable) === -1) {
 			throw oneOfError('mode_enable', [7, 3, 5]);
 		}
-		// 7: Ventilation, Heat, Cool, 3: Ventilation, Heat, 5: Ventilation, Cool
+		// 7: Ventilation、Heat、Cool, 3: Ventilation、Heat, 5: Ventilation、Cool
 		buffer.writeUInt8(payload.mode_enable);
 		encoded = encoded.concat(buffer.toBytes());
 	}
@@ -1643,7 +1643,7 @@ function milesightDeviceEncode(payload) {
 		if ([0, 1, 2].indexOf(payload.interface_type_cfg) === -1) {
 			throw oneOfError('interface_type_cfg', [0, 1, 2]);
 		}
-		// 0: Four-pipe, Two-wire Valve+Three-speeds Fan, 1: Two-pipe, Two-wire Valve+Three-speeds Fan, 2: Two-pipe, Three-wire Valve+Three-speeds Fan
+		// 0: Four-pipe、Two-wire Valve+Three-speeds Fan, 1: Two-pipe、wo-wire Valve+Three-speeds Fan, 2: Two-pipe、Three-wire Valve+Three-speeds Fan
 		buffer.writeUInt8(payload.interface_type_cfg);
 		encoded = encoded.concat(buffer.toBytes());
 	}
@@ -3702,7 +3702,7 @@ function processTemperature(payload) {
 		propertyId = recoverName(propertyId, 'celsius');
 		if (allTemperatureProperties[newPropertyId]) {
 			var unitName = allTemperatureProperties[newPropertyId].unitName;
-			var constant = unitName == 'K' ? 0 : 32;
+			var constant = unitName == 'K' || unitName == 'K/min' ? 0 : 32;
 			var fahrenheitProperty = convertName(propertyId, 'fahrenheit');
 			var celsiusProperty = convertName(propertyId, 'celsius');
 			var stringCoefficient = String(allTemperatureProperties[newPropertyId].coefficient);

@@ -333,7 +333,7 @@ function milesightDeviceDecode(bytes) {
 				decoded.system_status = readUInt8(bytes, counterObj, 1);
 				break;
 			case 0x64:
-				// 7: Ventilation, Heat, Cool, 3: Ventilation, Heat, 5: Ventilation, Cool
+				// 7: Ventilation、Heat、Cool, 3: Ventilation、Heat, 5: Ventilation、Cool
 				decoded.mode_enable = readUInt8(bytes, counterObj, 1);
 				break;
 			case 0x68:
@@ -1297,6 +1297,24 @@ function getAllLeafPaths(obj, prefix) {
 
 }
 
+function isNumeric(value) {
+    if (typeof value === "number") {
+        return isFinite(value);
+    }
+
+    if (typeof value !== "string") {
+        return false;
+    }
+
+    value = value.trim();
+
+    if (value === "") {
+        return false;
+    }
+
+    return !isNaN(Number(value));
+}
+
 function isInteger(str) {
 	return typeof str === 'string' && /^[0-9]+$/.test(str);
 }
@@ -1655,11 +1673,13 @@ function processTemperature(decoded) {
 			var fahrenheitProperty = convertName(propertyId, 'fahrenheit');
 			var celsiusProperty = convertName(propertyId, 'celsius');
 			var unitName = allTemperatureProperties[newPropertyId].unitName;
-			var constant = unitName == 'K' ? 0 : 32;
+			var constant = unitName == 'K' || unitName == 'K/min' ? 0 : 32;
 			if (hasPath(decoded, propertyId)) {
-				setPath(decoded, fahrenheitProperty,  Number((getPath(decoded, propertyId) * 1.8 + constant).toFixed(allTemperatureProperties[newPropertyId].precision)));
-				setPath(decoded, celsiusProperty,  Number(getPath(decoded, propertyId).toFixed(allTemperatureProperties[newPropertyId].precision)));
-				removePath(decoded, propertyId);
+                if (isNumeric(getPath(decoded, propertyId))) {
+				    setPath(decoded, fahrenheitProperty,  Number((getPath(decoded, propertyId) * 1.8 + constant).toFixed(allTemperatureProperties[newPropertyId].precision)));
+				    setPath(decoded, celsiusProperty,  Number(getPath(decoded, propertyId).toFixed(allTemperatureProperties[newPropertyId].precision)));
+				    removePath(decoded, propertyId);
+                }
 			}
 		}
 	}

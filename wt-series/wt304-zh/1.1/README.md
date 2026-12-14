@@ -72,7 +72,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | Timeout | 0xA7 | 2 | rw | 10 | 1 - 60 |  |
 | Device Offline Settings | 0xA7 | 2 | rw | 0 |  | 0: Keep Control<br>1: Turn Off The Control<br>2: Switch The Embedded Temperature |
 | System On/Off | 0x67 | 2 | rw | 0 |  | 0：Off<br>1：On |
-| Mode Enable | 0x64 | 2 | rw | 7 |  | 7: Ventilation<br>Heat<br>Cool<br>3: Ventilation<br>Heat<br>5: Ventilation<br>Cool |
+| Mode Enable | 0x64 | 2 | rw | 7 |  | 7: Ventilation、Heat、Cool<br>3: Ventilation、Heat<br>5: Ventilation、Cool |
 | Temperature Control Mode | 0x68 | 2 | rw | 1 |  | 0：Ventilation<br>1：Heat<br>2：Cool |
 | Target Temperature Resolution | 0x69 | 2 | rw | 0 |  | 0：0.5<br>1：1 |
 | Heating Target Temperature | 0x6B | 3 | rw | 17 | 5 - 35 |  |
@@ -299,7 +299,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | NC | 0x7C | 2 | rw | 4 |  | 3: Q1<br>4: Q2<br>5: Q3 |
 | EC Fan | 0x7C | 2 | rw | 2 |  | 1：AO1<br>2：AO2 |
 | Fan Power Wire | 0x7C | 2 | rw | 5 |  | 0: None<br>3: Q1<br>4: Q2<br>5: Q3 |
-| Interface Type Configuration | 0x9E | 2 | rw | 1 |  | 0: Four-pipe<br>0~10V Valve+Three-speeds Fan<br>1: Two-pipe<br>0~10V Valve+Three-speeds Fan<br>2: Two-pipe<br>0~10V Valve+EC Fan<br>3: Four-pipe<br>Two-wire Valve+EC Fan<br>4: Two-pipe<br>Two-wire Valve+EC Fan<br>5: Two-pipe<br>Three-wire Valve+EC Fan |
+| Interface Type Configuration | 0x9E | 2 | rw | 1 |  | 0: Four-pipe、0~10V Valve+Three-speeds Fan<br>1: Two-pipe、0~10V Valve+Three-speeds Fan<br>2: Two-pipe、0~10V Valve+EC Fan<br>3: Four-pipe、Two-wire Valve+EC Fan<br>4: Two-pipe、Two-wire Valve+EC Fan<br>5: Two-pipe、Three-wire Valve+EC Fan |
 | Valve Control Settings | 0x7D | 1 | rw |  |  |  |
 | Control Content | 0x7D | 2 | rw | 0 |  |  |
 | Valve Control Interval | 0x7D | 2 | rw | 30 | 1 - 60 |  |
