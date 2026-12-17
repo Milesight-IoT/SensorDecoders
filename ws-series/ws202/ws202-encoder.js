@@ -141,10 +141,9 @@ function setLightCalibration(light_calibration_settings) {
         throw new Error("light_calibration_settings.end1 must be less than light_calibration_settings.end2");
     }
 
-    var buffer = new Buffer(11);
+    var buffer = new Buffer(10);
     buffer.writeUInt8(0xff);
-    buffer.writeUInt8(0xe9);
-    buffer.writeUInt8(0x08);
+    buffer.writeUInt8(0x29);
     // num(2bit) + k1(10bit) + k2(10bit) + k3(10bit)
     buffer.writeUInt8((num << 6) | (k1 >> 4));
     buffer.writeUInt8(((k1 & 0x0f) << 4) | (k2 >> 6));
