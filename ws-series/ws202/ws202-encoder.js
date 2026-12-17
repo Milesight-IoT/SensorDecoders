@@ -38,6 +38,9 @@ function milesightDeviceEncode(payload) {
     if ("light_alarm_config" in payload) {
         encoded = encoded.concat(setLightThreshold(payload.light_alarm_config));
     }
+    if ("light_calibration_settings" in payload) {
+        encoded = encoded.concat(setLightCalibration(payload.light_calibration_settings));
+    }
 
     return encoded;
 }
@@ -107,6 +110,74 @@ function setLightThreshold(light_alarm_config) {
     buffer.writeUInt16LE(0x00);
     buffer.writeUInt16LE(0x00);
     return buffer.toBytes();
+}
+
+/**
+ * set light calibration
+ * @param {object} light_calibration_settings
+ * @param {number} light_calibration_settings.num values: (0: disable, 1: 1 interval, 2: 2 intervals, 3: 3 intervals)
+ * @param {number} light_calibration_settings.k1 calibration coefficient of interval 1, e.g. 4.99
+ * @param {number} light_calibration_settings.k2 calibration coefficient of interval 2, e.g. 3.42
+ * @param {number} light_calibration_settings.k3 calibration coefficient of interval 3, e.g. 2.5
+ * @param {number} light_calibration_settings.end1 end of interval 1, uint: lux, range: (0, 60000]
+ * @param {number} light_calibration_settings.end2 end of interval 2, uint: lux, range: (0, 60000]
+ * @example { "light_calibration_settings": { "num": 3, "k1": 4.99, "k2": 3.42, "k3": 2.5, "end1": 300, "end2": 1000 } }
+ */
+function setLightCalibration(light_calibration_settings) {
+    var num_values = [0, 1, 2, 3];
+    var num = light_calibration_settings.num;
+    if (num_values.indexOf(num) === -1) {
+        throw new Error("light_calibration_settings.num must be one of " + num_values.join(", "));
+    }
+
+    // intervals: (0: disable), (1: [0, 60000]), (2: [0, end1] + [end1, 60000]), (3: [0, end1] + [end1, end2] + [end2, 60000])
+    // only the fields of the enabled intervals are encoded, the others are fixed to 0
+    var k1 = num >= 1 ? checkCoefficient("k1", light_calibration_settings.k1) : 0;
+    var k2 = num >= 2 ? checkCoefficient("k2", light_calibration_settings.k2) : 0;
+    var k3 = num >= 3 ? checkCoefficient("k3", light_calibration_settings.k3) : 0;
+    var end1 = num >= 2 ? checkEndValue("end1", light_calibration_settings.end1) : 0;
+    var end2 = num >= 3 ? checkEndValue("end2", light_calibration_settings.end2) : 0;
+    if (num === 3 && end1 >= end2) {
+        throw new Error("light_calibration_settings.end1 must be less than light_calibration_settings.end2");
+    }
+
+    var buffer = new Buffer(11);
+    buffer.writeUInt8(0xff);
+    buffer.writeUInt8(0xe9);
+    buffer.writeUInt8(0x08);
+    // num(2bit) + k1(10bit) + k2(10bit) + k3(10bit)
+    buffer.writeUInt8((num << 6) | (k1 >> 4));
+    buffer.writeUInt8(((k1 & 0x0f) << 4) | (k2 >> 6));
+    buffer.writeUInt8(((k2 & 0x3f) << 2) | (k3 >> 8));
+    buffer.writeUInt8(k3 & 0xff);
+    buffer.writeUInt16LE(end1);
+    buffer.writeUInt16LE(end2);
+    return buffer.toBytes();
+}
+
+/**
+ * calibration coefficient, the encoded value is the actual coefficient * 100
+ */
+function checkCoefficient(name, coefficient) {
+    if (typeof coefficient !== "number") {
+        throw new Error("light_calibration_settings." + name + " must be a number");
+    }
+    // avoid floating point error, e.g. 4.99 * 100 = 499.00000000000006
+    coefficient = Math.round(coefficient * 100);
+    if (coefficient < 0 || coefficient > 1000) {
+        throw new Error("light_calibration_settings." + name + " must be in range [0, 10]");
+    }
+    return coefficient;
+}
+
+function checkEndValue(name, end) {
+    if (typeof end !== "number" || end % 1 !== 0) {
+        throw new Error("light_calibration_settings." + name + " must be an integer");
+    }
+    if (end < 1 || end > 60000) {
+        throw new Error("light_calibration_settings." + name + " must be in range [1, 60000]");
+    }
+    return end;
 }
 
 function getValues(map) {

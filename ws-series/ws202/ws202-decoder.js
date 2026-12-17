@@ -137,6 +137,19 @@ function handle_downlink_response(channel_type, bytes, offset) {
             // skip 4 bytes
             offset += 9;
             break;
+        case 0xe9:
+            decoded.light_calibration_settings = {};
+            // skip 1 byte (length)
+            var data = bytes.slice(offset + 1, offset + 9);
+            decoded.light_calibration_settings.num = (data[0] >> 6) & 0x03;
+            // num(2bit) + k1(10bit) + k2(10bit) + k3(10bit), k is the actual coefficient * 100
+            decoded.light_calibration_settings.k1 = (((data[0] & 0x3f) << 4) | ((data[1] & 0xf0) >> 4)) / 100;
+            decoded.light_calibration_settings.k2 = (((data[1] & 0x0f) << 6) | ((data[2] & 0xfc) >> 2)) / 100;
+            decoded.light_calibration_settings.k3 = (((data[2] & 0x03) << 8) | data[3]) / 100;
+            decoded.light_calibration_settings.end1 = readUInt16LE(data.slice(4, 6));
+            decoded.light_calibration_settings.end2 = readUInt16LE(data.slice(6, 8));
+            offset += 9;
+            break;
 
         default:
             throw new Error("unknown downlink response");
