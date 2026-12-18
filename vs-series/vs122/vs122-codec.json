@@ -1654,6 +1654,22 @@
             "bacnet_unit_type": "UNITS_MILLIMETERS"
         },
         {
+            "id": "detection_status",
+            "name": "Detection Status",
+            "value": "",
+            "unit": "",
+            "access_mode": "R",
+            "data_type": "ENUM",
+            "value_type": "UINT8",
+            "values": [
+                { "value": 0, "name": "normal" },
+                { "value": 1, "name": "abnormal" }
+            ],
+            "bacnet_type": "multistate_input_object",
+            "bacnet_unit_type_id": 95,
+            "bacnet_unit_type": "UNITS_NO_UNITS"
+        },
+        {
             "id": "reboot",
             "name": "Reboot",
             "value": "",

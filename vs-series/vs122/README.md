@@ -54,6 +54,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 |       SD Card Alarm       | 0x1F | 0xDD |   2    | sd_card_alarm.status(1B) + sd_card_alarm.card_status(1B)<br/>status, values: (0: normal, 1: alarm)<br/>card_status, values: (0: normal, 1: no_card, 3: storage_full, 4: card_error, 5: need_format)                               |
 |       History Data        | 0x20 | 0xCE |   -    | timestamp(4B) + type(1B) + data(NB), see [History Data](#history-data)                                                                                                                                                            |
 |      Radar Occupancy      | 0x21 | 0xDE |   8    | radar_occupancy.status(1B) + radar_occupancy.target_count(1B) + radar_occupancy.target_1_distance(2B) + radar_occupancy.target_2_distance(2B) + radar_occupancy.target_3_distance(2B)<br/>status, values: (0: vacant, 1: occupied)<br/>target_N_distance, unit: mm |
+|     Detection Status     | 0x22 | 0xDF |   1    | detection_status(1B)<br/>detection_status, values: (0: normal, 1: abnormal)                                                                                                                                                        |
 
 ### History Data
 
@@ -194,6 +195,67 @@ For more detailed information, please visit [Milesight Official Website](https:/
         "target_2_distance": 1000,
         "target_3_distance": 0
     }
+}
+
+// 22DF00
+{
+    "detection_status": "normal"
+}
+
+// 22DF01
+{
+    "detection_status": "abnormal"
+}
+
+// 0F85017F226B 07D50100000000000000 1CDB0100000000000000 06CD01 22DF00 11D60000000000000000 15D74800150000000000 19D80000000000000000 1BD9007400CE06 0EE40021006202
+{
+    "timestamp": 1797422849,
+    "region_1_count": 1,
+    "region_2_count": 0,
+    "region_3_count": 0,
+    "region_4_count": 0,
+    "region_5_count": 0,
+    "region_6_count": 0,
+    "region_7_count": 0,
+    "region_8_count": 0,
+    "region_1_occupancy": "occupied",
+    "region_2_occupancy": "vacant",
+    "region_3_occupancy": "vacant",
+    "region_4_occupancy": "vacant",
+    "region_5_occupancy": "vacant",
+    "region_6_occupancy": "vacant",
+    "region_7_occupancy": "vacant",
+    "region_8_occupancy": "vacant",
+    "region_9_occupancy": "vacant",
+    "region_10_occupancy": "vacant",
+    "region_11_occupancy": "vacant",
+    "region_12_occupancy": "vacant",
+    "region_13_occupancy": "vacant",
+    "region_14_occupancy": "vacant",
+    "region_15_occupancy": "vacant",
+    "region_16_occupancy": "vacant",
+    "people_count_max": 1,
+    "detection_status": "normal",
+    "region_1_passive_occupancy_count": 0,
+    "region_2_passive_occupancy_count": 0,
+    "region_3_passive_occupancy_count": 0,
+    "region_4_passive_occupancy_count": 0,
+    "region_1_passive_occupancy_total_count": 72,
+    "region_2_passive_occupancy_total_count": 21,
+    "region_3_passive_occupancy_total_count": 0,
+    "region_4_passive_occupancy_total_count": 0,
+    "region_1_leftover_count": 0,
+    "region_2_leftover_count": 0,
+    "region_3_leftover_count": 0,
+    "region_4_leftover_count": 0,
+    "region_5_leftover_count": 0,
+    "region_6_leftover_count": 0,
+    "region_7_leftover_count": 0,
+    "region_8_leftover_count": 0,
+    "passive_occupancy_time_avg": 116,
+    "passive_occupancy_time_max": 1742,
+    "dwell_time_avg": 33,
+    "dwell_time_max": 610
 }
 
 // 20CE350216611302000300 20CE350216612C01020500

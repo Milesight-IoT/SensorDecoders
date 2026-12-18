@@ -198,6 +198,11 @@ function milesightDeviceDecode(bytes) {
             decoded.radar_occupancy.target_3_distance = readUInt16LE(bytes.slice(i + 6, i + 8));
             i += 8;
         }
+        // DETECTION STATUS (0: normal detection, 1: abnormal)
+        else if (channel_id === 0x22 && channel_type === 0xdf) {
+            decoded.detection_status = readDetectionStatus(bytes[i]);
+            i += 1;
+        }
         // HISTORY DATA
         else if (channel_id === 0x20 && channel_type === 0xce) {
             var result = readHistoryData(bytes, i);
@@ -575,6 +580,11 @@ function readRegionOccupancyStatus(status) {
 
 function readOccupancyStatus(status) {
     var status_map = { 0: "vacant", 1: "occupied" };
+    return getValue(status_map, status);
+}
+
+function readDetectionStatus(status) {
+    var status_map = { 0: "normal", 1: "abnormal" };
     return getValue(status_map, status);
 }
 
