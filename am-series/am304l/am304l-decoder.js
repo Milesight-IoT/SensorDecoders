@@ -63,6 +63,12 @@ function milesightDeviceDecode(bytes) {
 						// 0:class_a
 						decoded.lorawan_class = readUInt8(bytes, counterObj, 1);
 						break;
+					case 0xe7:
+						decoded.odm_id = readHexString(bytes, counterObj, 2);
+						break;
+					case 0xe8:
+						decoded.sub_version = readSubVersion(readBytes(bytes, counterObj, 4));
+						break;
 					case 0xf2:
 						decoded.alarm_reporting_times = readUInt16LE(bytes, counterObj, 2);
 						break;
@@ -522,6 +528,21 @@ function readFirmwareVersion(bytes) {
 	return version;
 }
 
+// release(1B) + alpha(1B) + unit_test(1B) + test(1B), e.g. 01020011 -> r1-a2-t11
+function readSubVersion(bytes) {
+	var release = (bytes[0] & 0xff).toString(16);
+	var alpha = (bytes[1] & 0xff).toString(16);
+	var unit_test = (bytes[2] & 0xff).toString(16);
+	var test = (bytes[3] & 0xff).toString(16);
+
+	var versions = [];
+	if (release !== '0') versions.push('r' + release);
+	if (alpha !== '0') versions.push('a' + alpha);
+	if (unit_test !== '0') versions.push('u' + unit_test);
+	if (test !== '0') versions.push('t' + test);
+	return versions.join('-');
+}
+
 /* eslint-disable */
 function readUInt8(allBytes, counterObj, end) {
 	var bytes = readBytes(allBytes, counterObj, end);
@@ -724,6 +745,8 @@ function cmdMap() {
 		"ff_0x09": "hardware_version",
 		"ff_0x0a": "firmware_version",
 		"ff_0x0f": "lorawan_class",
+		"ff_0xe7": "odm_id",
+		"ff_0xe8": "sub_version",
 		"01_0x75": "battery",
 		"03_0x67": "temperature",
 		"04_0x68": "humidity",

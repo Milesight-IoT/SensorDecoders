@@ -17,6 +17,8 @@ For more detailed information, please visit [Milesight Official Website](https:/
 | Hardware Version | 0xFF | 0x09 | 3 | r |  |  |  |
 | Firmware Version | 0xFF | 0x0A | 3 | r |  |  |  |
 | LoRaWAN Work Mode | 0xFF | 0x0F | 2 | r |  |  | 0:class_a |
+| ODM ID | 0xFF | 0xE7 | 3 | r |  |  |  |
+| Sub Version | 0xFF | 0xE8 | 5 | r |  |  |  |
 | Electricity | 0x01 | 0x75 | 2 | r |  | 1 - 100 |  |
 | Temperature | 0x03 | 0x67 | 3 | r |  | -20 - 60 |  |
 | Humidity | 0x04 | 0x68 | 2 | r |  | 0 - 100 |  |
