@@ -77,7 +77,7 @@
           "name": "trigger"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -241,7 +241,7 @@
           "name": "fahrenheit"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_output_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": []
@@ -264,7 +264,7 @@
           "name": "enable"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_output_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS"
     },
@@ -371,7 +371,7 @@
           "name": "condition: x<A or x>B"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_output_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -471,7 +471,7 @@
           "name": "enable 1-level&2-levle"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_output_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -648,7 +648,7 @@
           "name": "illuminance value"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_output_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": []
@@ -1169,7 +1169,7 @@
           "name": "trigger"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": []
@@ -1192,7 +1192,7 @@
           "name": "collect out of range"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": []
@@ -1215,7 +1215,7 @@
           "name": "collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": []
@@ -1238,7 +1238,7 @@
           "name": "collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": []
@@ -1261,7 +1261,7 @@
           "name": "collect out of range"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": []
@@ -1284,7 +1284,7 @@
           "name": "collect out of range"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": []
@@ -1346,7 +1346,7 @@
           "name": "exceed tolerance alarm"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1386,7 +1386,7 @@
           "name": "bright"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1434,7 +1434,7 @@
           "name": "Bad,1-level alarm"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1492,7 +1492,7 @@
           "name": "data collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1560,7 +1560,7 @@
           "name": "data collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1620,7 +1620,7 @@
           "name": "data valid"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1655,7 +1655,7 @@
           "name": "trigger"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1723,7 +1723,7 @@
           "name": "data collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1791,7 +1791,7 @@
           "name": "data collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1884,7 +1884,7 @@
           "name": "data collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -1952,7 +1952,7 @@
           "name": "data collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -2012,7 +2012,7 @@
           "name": "data valid"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -2047,7 +2047,7 @@
           "name": "trigger"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -2115,7 +2115,7 @@
           "name": "data collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
@@ -2183,7 +2183,7 @@
           "name": "data collect abnormal"
         }
       ],
-      "bacnet_type": "multistate_value_object",
+      "bacnet_type": "multistate_input_object",
       "bacnet_unit_type_id": 95,
       "bacnet_unit_type": "UNITS_NO_UNITS",
       "reference": [
