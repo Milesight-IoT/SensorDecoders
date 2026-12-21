@@ -298,7 +298,7 @@ function milesightDeviceDecode(bytes) {
 						decoded.als_level = readUInt8(bytes, counterObj, 1);
 						break;
 					case 0x9d:
-						decoded.Lux = readUInt16LE(bytes, counterObj, 2);
+						decoded.lux = readUInt16LE(bytes, counterObj, 2);
 						break;
 				}
 				break;
@@ -339,9 +339,9 @@ function milesightDeviceDecode(bytes) {
 						decoded.illuminace_collection_anomaly.type = readUInt8(bytes, counterObj, 1);
 						break;
 					case 0x9d:
-						decoded.Lux_collection_anomaly = decoded.Lux_collection_anomaly || {};
+						decoded.lux_collection_anomaly = decoded.lux_collection_anomaly || {};
 						// 0:collect abnormal, 1:collect out of range
-						decoded.Lux_collection_anomaly.type = readUInt8(bytes, counterObj, 1);
+						decoded.lux_collection_anomaly.type = readUInt8(bytes, counterObj, 1);
 						break;
 				}
 				break;
@@ -371,11 +371,11 @@ function milesightDeviceDecode(bytes) {
 				var ipso_type_v1 = bytes[counterObj.i++];
 				switch (ipso_type_v1) {
 					case 0x9d:
-						decoded.Lux_alarm = decoded.Lux_alarm || {};
-						decoded.Lux_alarm.Lux = readUInt16LE(bytes, counterObj, 2);
-						decoded.Lux = decoded.Lux_alarm.Lux;
+						decoded.lux_alarm = decoded.lux_alarm || {};
+						decoded.lux_alarm.lux = readUInt16LE(bytes, counterObj, 2);
+						decoded.lux = decoded.lux_alarm.lux;
 						// 16:dim, 17:bright
-						decoded.Lux_alarm.alarm_type = readUInt8(bytes, counterObj, 1);
+						decoded.lux_alarm.alarm_type = readUInt8(bytes, counterObj, 1);
 						break;
 				}
 				break;
@@ -422,26 +422,26 @@ function milesightDeviceDecode(bytes) {
 				var ipso_type_v1 = bytes[counterObj.i++];
 				switch (ipso_type_v1) {
 					case 0xce:
-						decoded.historical_data_retrieval_Lux = decoded.historical_data_retrieval_Lux || {};
-						decoded.historical_data_retrieval_Lux.timestamp = readUInt32LE(bytes, counterObj, 4);
+						decoded.historical_data_retrieval_lux = decoded.historical_data_retrieval_lux || {};
+						decoded.historical_data_retrieval_lux.timestamp = readUInt32LE(bytes, counterObj, 4);
 						// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
-						decoded.historical_data_retrieval_Lux.temperature_type = readUInt8(bytes, counterObj, 1);
-						decoded.historical_data_retrieval_Lux.temperature = readInt16LE(bytes, counterObj, 2) / 10;
+						decoded.historical_data_retrieval_lux.temperature_type = readUInt8(bytes, counterObj, 1);
+						decoded.historical_data_retrieval_lux.temperature = readInt16LE(bytes, counterObj, 2) / 10;
 						// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
-						decoded.historical_data_retrieval_Lux.humidity_type = readUInt8(bytes, counterObj, 1);
-						decoded.historical_data_retrieval_Lux.humidity = readUInt8(bytes, counterObj, 1) / 2;
+						decoded.historical_data_retrieval_lux.humidity_type = readUInt8(bytes, counterObj, 1);
+						decoded.historical_data_retrieval_lux.humidity = readUInt8(bytes, counterObj, 1) / 2;
 						var bitOptions = readUInt8(bytes, counterObj, 1);
 						// 0:data invalid, 1:data valid
-						decoded.historical_data_retrieval_Lux.pir_type = extractBits(bitOptions, 6, 7);
+						decoded.historical_data_retrieval_lux.pir_type = extractBits(bitOptions, 6, 7);
 						// 0:vacant, 1:trigger
-						decoded.historical_data_retrieval_Lux.pir_status = extractBits(bitOptions, 0, 6);
-						decoded.historical_data_retrieval_Lux.pir_count = readUInt16LE(bytes, counterObj, 2);
+						decoded.historical_data_retrieval_lux.pir_status = extractBits(bitOptions, 0, 6);
+						decoded.historical_data_retrieval_lux.pir_count = readUInt16LE(bytes, counterObj, 2);
 						// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
-						decoded.historical_data_retrieval_Lux.Lux_type = readUInt8(bytes, counterObj, 1);
-						decoded.historical_data_retrieval_Lux.Lux = readUInt16LE(bytes, counterObj, 2);
+						decoded.historical_data_retrieval_lux.lux_type = readUInt8(bytes, counterObj, 1);
+						decoded.historical_data_retrieval_lux.lux = readUInt16LE(bytes, counterObj, 2);
 						// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
-						decoded.historical_data_retrieval_Lux.co2_type = readUInt8(bytes, counterObj, 1);
-						decoded.historical_data_retrieval_Lux.co2 = readUInt16LE(bytes, counterObj, 2);
+						decoded.historical_data_retrieval_lux.co2_type = readUInt8(bytes, counterObj, 1);
+						decoded.historical_data_retrieval_lux.co2 = readUInt16LE(bytes, counterObj, 2);
 						break;
 				}
 				break;
@@ -817,19 +817,19 @@ function cmdMap() {
 		"04_0x68": "humidity",
 		"05_0x9f": "pir",
 		"06_0xcb": "als_level",
-		"06_0x9d": "Lux",
+		"06_0x9d": "lux",
 		"07_0x7d": "co2",
 		"05_0x00": "pir_status_change",
 		"b3_0x67": "temperature_collection_anomaly",
 		"b4_0x68": "humidity_collection_anomaly",
 		"b6_0xcb": "illuminace_collection_anomaly",
-		"b6_0x9d": "Lux_collection_anomaly",
+		"b6_0x9d": "lux_collection_anomaly",
 		"b7_0x7d": "co2_collection_anomaly",
 		"83_0x67": "temperature_alarm",
-		"86_0x9d": "Lux_alarm",
+		"86_0x9d": "lux_alarm",
 		"87_0x7d": "co2_alarm",
 		"20_0xce": "historical_data_retrieval",
-		"21_0xce": "historical_data_retrieval_Lux",
+		"21_0xce": "historical_data_retrieval_lux",
 		"f9_0xbd": "reporting_interval",
 		"f9_0xbe": "collecting_interval",
 		"ff_0xf2": "alarm_reporting_times",
