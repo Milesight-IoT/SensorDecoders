@@ -39,7 +39,9 @@ function milesightDeviceDecode(bytes) {
 				var ipso_type_v1 = bytes[counterObj.i++];
 				switch (ipso_type_v1) {
 					case 0x0b:
-						decoded.device_status = readUInt8(bytes, counterObj, 1);
+						// 0xff/1: on, 0: off
+						var device_status_value = readUInt8(bytes, counterObj, 1);
+						decoded.device_status = device_status_value === 0xff ? 1 : device_status_value;
 						break;
 					case 0x01:
 						decoded.ipso_version = readUInt8(bytes, counterObj, 1);

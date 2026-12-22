@@ -10,7 +10,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 
 | CHANNEL |  ID  | TYPE | LENGTH | READ/WRITE | DEFAULT | RANGE | ENUM |
 | :------ | :--: | :--: | :----: | :--------: | :-----: | :---: | :--: |
-| Device Status | 0xFF | 0x0B | 2 | r |  |  |  |
+| Device Status | 0xFF | 0x0B | 2 | r |  |  | 0:off<br>1/0xff:on |
 | IPSO | 0xFF | 0x01 | 2 | r |  |  |  |
 | SN | 0xFF | 0x16 | 9 | r |  |  |  |
 | TSL Version | 0xFF | 0xFF | 3 | r |  |  |  |
