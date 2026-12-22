@@ -89,180 +89,6 @@
             "reference": []
         },
         {
-            "id": "child_lock_enable_cfg.key_enable_cfg.fan",
-            "name": "Fan(Child Lock Key Enable)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Disable"
-                },
-                {
-                    "value": 1,
-                    "name": "Enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "child_lock_enable_cfg.key_enable_cfg.system",
-                "child_lock_enable_cfg.key_enable_cfg.temperature",
-                "child_lock_enable_cfg.key_enable_cfg.temperature_control",
-                "child_lock_enable_cfg.key_enable_cfg.reboot_reset",
-                "child_lock_enable_cfg.key_enable_cfg.reserved"
-            ]
-        },
-        {
-            "id": "child_lock_enable_cfg.key_enable_cfg.reboot_reset",
-            "name": "Reboot&Reset(Child Lock Key Enable)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Disable"
-                },
-                {
-                    "value": 1,
-                    "name": "Enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "child_lock_enable_cfg.key_enable_cfg.system",
-                "child_lock_enable_cfg.key_enable_cfg.temperature",
-                "child_lock_enable_cfg.key_enable_cfg.fan",
-                "child_lock_enable_cfg.key_enable_cfg.temperature_control",
-                "child_lock_enable_cfg.key_enable_cfg.reserved"
-            ]
-        },
-        {
-            "id": "child_lock_enable_cfg.key_enable_cfg.reserved",
-            "name": "Reserved(Child Lock Key Enable)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "disable"
-                },
-                {
-                    "value": 1,
-                    "name": "enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "child_lock_enable_cfg.key_enable_cfg.system",
-                "child_lock_enable_cfg.key_enable_cfg.temperature",
-                "child_lock_enable_cfg.key_enable_cfg.fan",
-                "child_lock_enable_cfg.key_enable_cfg.temperature_control",
-                "child_lock_enable_cfg.key_enable_cfg.reboot_reset"
-            ]
-        },
-        {
-            "id": "child_lock_enable_cfg.key_enable_cfg.system",
-            "name": "System On/Off (Child Lock Key Enable)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Disable"
-                },
-                {
-                    "value": 1,
-                    "name": "Enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "child_lock_enable_cfg.key_enable_cfg.temperature",
-                "child_lock_enable_cfg.key_enable_cfg.fan",
-                "child_lock_enable_cfg.key_enable_cfg.temperature_control",
-                "child_lock_enable_cfg.key_enable_cfg.reboot_reset",
-                "child_lock_enable_cfg.key_enable_cfg.reserved"
-            ]
-        },
-        {
-            "id": "child_lock_enable_cfg.key_enable_cfg.temperature",
-            "name": "Temperature + & Temperature -(Child Lock Key Enable)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Disable"
-                },
-                {
-                    "value": 1,
-                    "name": "Enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "child_lock_enable_cfg.key_enable_cfg.system",
-                "child_lock_enable_cfg.key_enable_cfg.fan",
-                "child_lock_enable_cfg.key_enable_cfg.temperature_control",
-                "child_lock_enable_cfg.key_enable_cfg.reboot_reset",
-                "child_lock_enable_cfg.key_enable_cfg.reserved"
-            ]
-        },
-        {
-            "id": "child_lock_enable_cfg.key_enable_cfg.temperature_control",
-            "name": "Temperature Control Mode(Child Lock Key Enable)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Disable"
-                },
-                {
-                    "value": 1,
-                    "name": "Enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "child_lock_enable_cfg.key_enable_cfg.system",
-                "child_lock_enable_cfg.key_enable_cfg.temperature",
-                "child_lock_enable_cfg.key_enable_cfg.fan",
-                "child_lock_enable_cfg.key_enable_cfg.reboot_reset",
-                "child_lock_enable_cfg.key_enable_cfg.reserved"
-            ]
-        },
-        {
             "id": "cooling_target_temperature_range.celsius_max",
             "name": "Celsius Max Value(Cooling Target Temperature Regulation Range)",
             "value": "35",
@@ -1048,178 +874,17 @@
             "bacnet_unit_type": "UNITS_NO_UNITS"
         },
         {
-            "id": "relay_status.high_status",
-            "name": "High-speed Fan(Relay/Valve Status)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "R",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Open"
-                },
-                {
-                    "value": 1,
-                    "name": "Close"
-                }
-            ],
-            "bacnet_type": "binary_input_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "relay_status.low_status",
-                "relay_status.mid_status",
-                "relay_status.valve_1_status",
-                "relay_status.valve_2_status",
-                "relay_status.reserved"
-            ]
-        },
-        {
-            "id": "relay_status.low_status",
-            "name": "Fan Low Speed(Relay/Valve Status)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "R",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Open"
-                },
-                {
-                    "value": 1,
-                    "name": "Close"
-                }
-            ],
-            "bacnet_type": "binary_input_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "relay_status.mid_status",
-                "relay_status.high_status",
-                "relay_status.valve_1_status",
-                "relay_status.valve_2_status",
-                "relay_status.reserved"
-            ]
-        },
-        {
-            "id": "relay_status.mid_status",
-            "name": "Medium-speed Fan(Relay/Valve Status)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "R",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Open"
-                },
-                {
-                    "value": 1,
-                    "name": "Close"
-                }
-            ],
-            "bacnet_type": "binary_input_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "relay_status.low_status",
-                "relay_status.high_status",
-                "relay_status.valve_1_status",
-                "relay_status.valve_2_status",
-                "relay_status.reserved"
-            ]
-        },
-        {
-            "id": "relay_status.reserved",
-            "name": "Reserved(Relay/Valve Status)",
+            "id": "enabled_relay",
+            "name": "Relay operation status",
             "value": "",
             "unit": "",
             "access_mode": "R",
-            "data_type": "NUMBER",
-            "value_type": "UINT8",
-            "bacnet_type": "analog_input_object",
+            "data_type": "TEXT",
+            "value_type": "STRING",
+            "max_length": 22,
+            "bacnet_type": "character_string_value_object",
             "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "relay_status.low_status",
-                "relay_status.mid_status",
-                "relay_status.high_status",
-                "relay_status.valve_1_status",
-                "relay_status.valve_2_status"
-            ],
-            "values": [
-                {
-                    "value": 0,
-                    "name": "disable"
-                },
-                {
-                    "value": 1,
-                    "name": "enable"
-                }
-            ]
-        },
-        {
-            "id": "relay_status.valve_1_status",
-            "name": "Valve 1(Relay/Valve Status)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "R",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Open"
-                },
-                {
-                    "value": 1,
-                    "name": "Close"
-                }
-            ],
-            "bacnet_type": "binary_input_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "relay_status.low_status",
-                "relay_status.mid_status",
-                "relay_status.high_status",
-                "relay_status.valve_2_status",
-                "relay_status.reserved"
-            ]
-        },
-        {
-            "id": "relay_status.valve_2_status",
-            "name": "Valve 2(Relay/Valve Status)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "R",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Open"
-                },
-                {
-                    "value": 1,
-                    "name": "Close"
-                }
-            ],
-            "bacnet_type": "binary_input_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "relay_status.low_status",
-                "relay_status.mid_status",
-                "relay_status.high_status",
-                "relay_status.valve_1_status",
-                "relay_status.reserved"
-            ]
+            "bacnet_unit_type": "UNITS_NO_UNITS"
         },
         {
             "id": "reporting_interval_cfg",
@@ -1638,194 +1303,126 @@
             "bacnet_unit_type": "UNITS_NO_UNITS"
         },
         {
-            "id": "temporary_button_unlock_cfg.enable_cfg.fan",
-            "name": "Fan Mode(Temporary Button Unlock Enable Cfg)",
+            "id": "temporary_button_unlock_cfg_enable",
+            "name": "Temporary Button Unlock Configuration Enable",
             "value": "0",
             "unit": "",
             "access_mode": "RW",
-            "data_type": "BOOL",
+            "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Disable"
                 },
                 {
-                    "value": 1,
-                    "name": "Enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "temporary_button_unlock_cfg.enable_cfg.system",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_up",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_down",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_control",
-                "temporary_button_unlock_cfg.enable_cfg.reserved"
-            ]
-        },
-        {
-            "id": "temporary_button_unlock_cfg.enable_cfg.reserved",
-            "name": "Reserved(Temporary Button Unlock Enable Cfg)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "disable"
+                    "value": 2,
+                    "name": "temperature_control&fan"
                 },
                 {
-                    "value": 1,
-                    "name": "enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "temporary_button_unlock_cfg.enable_cfg.system",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_up",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_down",
-                "temporary_button_unlock_cfg.enable_cfg.fan",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_control"
-            ]
-        },
-        {
-            "id": "temporary_button_unlock_cfg.enable_cfg.system",
-            "name": "System On/Off (Temporary Button Unlock Enable Cfg)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Disable"
+                    "value": 3,
+                    "name": "temperature_control&system"
                 },
                 {
-                    "value": 1,
-                    "name": "Enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "temporary_button_unlock_cfg.enable_cfg.temperature_up",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_down",
-                "temporary_button_unlock_cfg.enable_cfg.fan",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_control",
-                "temporary_button_unlock_cfg.enable_cfg.reserved"
-            ]
-        },
-        {
-            "id": "temporary_button_unlock_cfg.enable_cfg.temperature_control",
-            "name": "Temperature Control Mode(Temporary Button Unlock Enable Cfg)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Disable"
+                    "value": 4,
+                    "name": "temperature_control&temperature_down"
                 },
                 {
-                    "value": 1,
-                    "name": "Enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "temporary_button_unlock_cfg.enable_cfg.system",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_up",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_down",
-                "temporary_button_unlock_cfg.enable_cfg.fan",
-                "temporary_button_unlock_cfg.enable_cfg.reserved"
-            ]
-        },
-        {
-            "id": "temporary_button_unlock_cfg.enable_cfg.temperature_down",
-            "name": "Temperature -(Temporary Button Unlock Enable Cfg)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Disable"
+                    "value": 5,
+                    "name": "temperature_control&temperature_up"
                 },
                 {
-                    "value": 1,
-                    "name": "Enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "temporary_button_unlock_cfg.enable_cfg.system",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_up",
-                "temporary_button_unlock_cfg.enable_cfg.fan",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_control",
-                "temporary_button_unlock_cfg.enable_cfg.reserved"
-            ]
-        },
-        {
-            "id": "temporary_button_unlock_cfg.enable_cfg.temperature_up",
-            "name": "Temperature + (Temporary Button Unlock Enable Cfg)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Disable"
+                    "value": 6,
+                    "name": "fan&system"
                 },
                 {
-                    "value": 1,
-                    "name": "Enable"
+                    "value": 7,
+                    "name": "fan&temperature_down"
+                },
+                {
+                    "value": 8,
+                    "name": "fan&temperature_up"
+                },
+                {
+                    "value": 9,
+                    "name": "system&temperature_down"
+                },
+                {
+                    "value": 10,
+                    "name": "system&temperature_up"
+                },
+                {
+                    "value": 11,
+                    "name": "temperature_down&temperature_up"
+                },
+                {
+                    "value": 12,
+                    "name": "temperature_control&fan&system"
+                },
+                {
+                    "value": 13,
+                    "name": "temperature_control&fan&temperature_down"
+                },
+                {
+                    "value": 14,
+                    "name": "temperature_control&fan&temperature_up"
+                },
+                {
+                    "value": 15,
+                    "name": "temperature_control&system&temperature_down"
+                },
+                {
+                    "value": 16,
+                    "name": "temperature_control&system&temperature_up"
+                },
+                {
+                    "value": 17,
+                    "name": "temperature_control&temperature_down&temperature_up"
+                },
+                {
+                    "value": 18,
+                    "name": "fan&system&temperature_down"
+                },
+                {
+                    "value": 19,
+                    "name": "fan&system&temperature_up"
+                },
+                {
+                    "value": 20,
+                    "name": "fan&temperature_down&temperature_up"
+                },
+                {
+                    "value": 21,
+                    "name": "system&temperature_down&temperature_up"
+                },
+                {
+                    "value": 22,
+                    "name": "temperature_control&fan&system&temperature_down"
+                },
+                {
+                    "value": 23,
+                    "name": "temperature_control&fan&system&temperature_up"
+                },
+                {
+                    "value": 24,
+                    "name": "temperature_control&fan&temperature_down&temperature_up"
+                },
+                {
+                    "value": 25,
+                    "name": "temperature_control&system&temperature_down&temperature_up"
+                },
+                {
+                    "value": 26,
+                    "name": "fan&system&temperature_down&temperature_up"
+                },
+                {
+                    "value": 27,
+                    "name": "temperature_control&fan&system&temperature_down&temperature_up"
                 }
             ],
-            "bacnet_type": "binary_value_object",
+            "bacnet_type": "multistate_value_object",
             "bacnet_unit_type_id": 95,
             "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "temporary_button_unlock_cfg.enable_cfg.system",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_down",
-                "temporary_button_unlock_cfg.enable_cfg.fan",
-                "temporary_button_unlock_cfg.enable_cfg.temperature_control",
-                "temporary_button_unlock_cfg.enable_cfg.reserved"
-            ]
-        },
-        {
-            "id": "temporary_button_unlock_cfg.unlocking_duration",
-            "name": "Unlocking Time(Temporary Button Unlock Configuration)",
-            "value": "30",
-            "unit": "s",
-            "access_mode": "RW",
-            "data_type": "NUMBER",
-            "value_type": "UINT16",
-            "range": [
-                1,
-                3600
-            ],
-            "bacnet_type": "analog_value_object",
-            "bacnet_unit_type_id": 73,
-            "bacnet_unit_type": "UNITS_SECONDS",
             "reference": []
         },
         {

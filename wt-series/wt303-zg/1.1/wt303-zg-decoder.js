@@ -1395,7 +1395,66 @@ function milesightDeviceDecode(bytes) {
 	return result;
 }
 
-function patchDecode(decoded) {}
+function patchDecode(decoded) {
+	if (decoded.relay_status) {
+		var relay = [];
+		if (decoded.relay_status.low_status == 1) {
+			relay.push('GL');
+		}
+		if (decoded.relay_status.mid_status == 1) {
+			relay.push('GM');
+		}
+		if (decoded.relay_status.high_status == 1) {
+			relay.push('GH');
+		}
+		if (decoded.relay_status.valve_1_status == 1) {
+			relay.push('V1');
+		}
+		if (decoded.relay_status.valve_2_status == 1) {
+			relay.push('V2');
+		}
+		decoded.enabled_relay = relay.length > 0 ? relay.join('&') : 'off';
+	}
+	if (decoded.temporary_button_unlock_cfg && decoded.temporary_button_unlock_cfg.enable_cfg) {
+		var enable_cfg = decoded.temporary_button_unlock_cfg.enable_cfg;
+		// bit0: system, bit1: temperature_up, bit2: temperature_down, bit3: fan, bit4: temperature_control
+		var order = ['temperature_control', 'fan', 'system', 'temperature_down', 'temperature_up'];
+		var enabled_buttons = [];
+		for (var i = 0; i < order.length; i++) {
+			if (enable_cfg[order[i]] == 1) {
+				enabled_buttons.push(order[i]);
+			}
+		}
+
+		// enumerate combinations of 2~5 buttons by size then lexicographic order,
+		// matching the values of temporary_button_unlock_cfg_enable in codec.json
+		var combinations = [];
+		var current = [];
+		for (var size = 2; size <= order.length; size++) {
+			collectCombination(order, 0, 0, size, current, combinations);
+		}
+
+		// 1: Disable, 2~27: combinations above; a single enabled button has no mapping
+		var combination_index = combinations.indexOf(enabled_buttons.join('&'));
+		if (enabled_buttons.length == 0) {
+			decoded.temporary_button_unlock_cfg_enable = 1;
+		} else if (combination_index != -1) {
+			decoded.temporary_button_unlock_cfg_enable = combination_index + 2;
+		}
+	}
+}
+
+function collectCombination(order, start, depth, size, current, result) {
+	for (var i = start; i < order.length; i++) {
+		current[depth] = order[i];
+		if (depth == size - 1) {
+			result.push(current.slice(0, size).join('&'));
+		} else {
+			collectCombination(order, i + 1, depth + 1, size, current, result);
+		}
+	}
+}
+
 
 function readOnlyCommand(bytes) {
 	return 1;

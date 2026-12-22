@@ -1143,6 +1143,48 @@ function milesightDeviceEncode(payload) {
 		}
 		encoded = encoded.concat(buffer.toBytes());
 	}
+	//0x97
+	if ('temporary_button_unlock_cfg_enable' in payload) {
+		var buffer = new Buffer();
+		buffer.writeUInt8(0x97);
+		buffer.writeUInt8(0x00);
+		if (payload.temporary_button_unlock_cfg_enable < 1 || payload.temporary_button_unlock_cfg_enable > 27) {
+			throw betweenError('temporary_button_unlock_cfg_enable', 1, 27);
+		}
+		// 1: Disable, 2~27: button combinations, same enumeration order as temporary_button_unlock_cfg_enable in codec.json
+		// bit0: system, bit1: temperature_up, bit2: temperature_down, bit3: fan, bit4: temperature_control
+		var temporary_button_unlock_cfg_enable_map = {
+			1: 0x00,
+			2: 0x18,
+			3: 0x11,
+			4: 0x14,
+			5: 0x12,
+			6: 0x09,
+			7: 0x0c,
+			8: 0x0a,
+			9: 0x05,
+			10: 0x03,
+			11: 0x06,
+			12: 0x19,
+			13: 0x1c,
+			14: 0x1a,
+			15: 0x15,
+			16: 0x13,
+			17: 0x16,
+			18: 0x0d,
+			19: 0x0b,
+			20: 0x0e,
+			21: 0x07,
+			22: 0x1d,
+			23: 0x1b,
+			24: 0x1e,
+			25: 0x17,
+			26: 0x0f,
+			27: 0x1f
+		};
+		buffer.writeUInt8(temporary_button_unlock_cfg_enable_map[payload.temporary_button_unlock_cfg_enable]);
+		encoded = encoded.concat(buffer.toBytes());
+	}
 	//0xc7
 	if ('time_zone' in payload) {
 		var buffer = new Buffer();
