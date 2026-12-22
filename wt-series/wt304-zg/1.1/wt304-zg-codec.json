@@ -167,26 +167,26 @@
         {
             "id": "data_source",
             "name": "Data Source",
-            "value": "0",
+            "value": "1",
             "unit": "",
             "access_mode": "R",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Internal"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "External NTC"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "LoRaWAN Reception"
                 },
                 {
-                    "value": 3,
+                    "value": 4,
                     "name": "D2D Reception"
                 }
             ],
@@ -261,26 +261,26 @@
         {
             "id": "fan_control_info.status",
             "name": "Fan Status(Fan Status)",
-            "value": "0",
+            "value": "1",
             "unit": "",
             "access_mode": "R",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Off"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "Low"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "Medium"
                 },
                 {
-                    "value": 3,
+                    "value": 4,
                     "name": "High"
                 }
             ],
@@ -292,26 +292,26 @@
         {
             "id": "fan_control_mode",
             "name": "Fan Mode",
-            "value": "0",
+            "value": "1",
             "unit": "",
             "access_mode": "RW",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Auto"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "Low"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "Medium"
                 },
                 {
-                    "value": 3,
+                    "value": 4,
                     "name": "High"
                 }
             ],
@@ -693,34 +693,34 @@
         {
             "id": "interface_type_cfg",
             "name": "Interface Type Configuration",
-            "value": "1",
+            "value": "2",
             "unit": "",
             "access_mode": "RW",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Four-pipe、0~10V Valve+Three-speeds Fan"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "Two-pipe、0~10V Valve+Three-speeds Fan"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "Two-pipe、0~10V Valve+EC Fan"
                 },
                 {
-                    "value": 3,
+                    "value": 4,
                     "name": "Four-pipe、Two-wire Valve+EC Fan"
                 },
                 {
-                    "value": 4,
+                    "value": 5,
                     "name": "Two-pipe、Two-wire Valve+EC Fan"
                 },
                 {
-                    "value": 5,
+                    "value": 6,
                     "name": "Two-pipe、Three-wire Valve+EC Fan"
                 }
             ],
@@ -731,26 +731,26 @@
         {
             "id": "lorawan_configuration_settings.mode",
             "name": "LoRaWAN Work Mode(LoRaWAN Settings)",
-            "value": "0",
+            "value": "1",
             "unit": "",
             "access_mode": "RW",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "ClassA"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "ClassB"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "ClassC"
                 },
                 {
-                    "value": 3,
+                    "value": 4,
                     "name": "ClassC to B"
                 }
             ],
@@ -939,18 +939,18 @@
         {
             "id": "system_status",
             "name": "System On/Off",
-            "value": "0",
+            "value": "1",
             "unit": "",
             "access_mode": "RW",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Off"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "On"
                 }
             ],
@@ -1063,83 +1063,83 @@
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Collection Error"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "Exceed the Range Lower Limit"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "Exceed the Range Upper Limit"
                 },
                 {
-                    "value": 3,
+                    "value": 4,
                     "name": "No Data"
                 },
                 {
-                    "value": 16,
+                    "value": 5,
                     "name": "Temperature Below Alarm Released"
                 },
                 {
-                    "value": 17,
+                    "value": 6,
                     "name": "Temperature Below Alarm"
                 },
                 {
-                    "value": 18,
+                    "value": 7,
                     "name": "Temperature Above Alarm Released"
                 },
                 {
-                    "value": 19,
+                    "value": 8,
                     "name": "Temperature Above Alarm"
                 },
                 {
-                    "value": 20,
+                    "value": 9,
                     "name": "Temperature Between Alarm Released"
                 },
                 {
-                    "value": 21,
+                    "value": 10,
                     "name": "Temperature Between Alarm"
                 },
                 {
-                    "value": 22,
+                    "value": 11,
                     "name": "Exceed Tolerance Alarm Released"
                 },
                 {
-                    "value": 23,
+                    "value": 12,
                     "name": "Exceed Tolerance Alarm"
                 },
                 {
-                    "value": 32,
+                    "value": 13,
                     "name": "Persistent Low Temperature Alarm Released"
                 },
                 {
-                    "value": 33,
+                    "value": 14,
                     "name": "Persistent Low Temperature Alarm"
                 },
                 {
-                    "value": 34,
+                    "value": 15,
                     "name": "Persistent High Temperature Alarm Released"
                 },
                 {
-                    "value": 35,
+                    "value": 16,
                     "name": "Persistent High Temperature Alarm"
                 },
                 {
-                    "value": 48,
+                    "value": 17,
                     "name": "Freeze Protection Alarm Released"
                 },
                 {
-                    "value": 49,
+                    "value": 18,
                     "name": "Freeze Protection Alarm"
                 },
                 {
-                    "value": 50,
+                    "value": 19,
                     "name": "Open Window Alarm Released"
                 },
                 {
-                    "value": 51,
+                    "value": 20,
                     "name": "Open Window Alarm"
                 }
             ],
@@ -1208,26 +1208,26 @@
         {
             "id": "temperature_control_info.status",
             "name": "Temperature Control Status(Temperature Control Status)",
-            "value": "0",
+            "value": "1",
             "unit": "",
             "access_mode": "R",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Standby"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "Heat"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "Cool"
                 },
                 {
-                    "value": 3,
+                    "value": 4,
                     "name": "Off"
                 }
             ],
@@ -1239,22 +1239,22 @@
         {
             "id": "temperature_control_mode",
             "name": "Temperature Control Mode",
-            "value": "1",
+            "value": "2",
             "unit": "",
             "access_mode": "RW",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Ventilation"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "Heat"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "Cool"
                 }
             ],
@@ -1265,26 +1265,26 @@
         {
             "id": "temperature_data_source_cfg",
             "name": "Temperature Data Source Configuration",
-            "value": "0",
+            "value": "1",
             "unit": "",
             "access_mode": "RW",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Embedded Temperature"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "External NTC"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "LoRa Receive"
                 },
                 {
-                    "value": 3,
+                    "value": 4,
                     "name": "D2D Receive"
                 }
             ],
@@ -1295,18 +1295,18 @@
         {
             "id": "temperature_unit",
             "name": "Temperature Unit",
-            "value": "0",
+            "value": "1",
             "unit": "",
             "access_mode": "RW",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "Celsius"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "Fahrenheit"
                 }
             ],
@@ -1531,30 +1531,30 @@
         {
             "id": "threshold_alarm_cfg.mode",
             "name": "Temperature Threshold Alarm Mode(Temperature Threshold Alarm Configuration)",
-            "value": "0",
+            "value": "1",
             "unit": "",
             "access_mode": "RW",
             "data_type": "ENUM",
             "value_type": "UINT8",
             "values": [
                 {
-                    "value": 0,
+                    "value": 1,
                     "name": "disable"
                 },
                 {
-                    "value": 1,
+                    "value": 2,
                     "name": "condition: x<A"
                 },
                 {
-                    "value": 2,
+                    "value": 3,
                     "name": "condition: x>B"
                 },
                 {
-                    "value": 3,
+                    "value": 4,
                     "name": "condition: A≤x≤B"
                 },
                 {
-                    "value": 4,
+                    "value": 5,
                     "name": "condition: x<A or x>B"
                 }
             ],

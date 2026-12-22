@@ -1442,6 +1442,36 @@ function patchDecode(decoded) {
 			decoded.temporary_button_unlock_cfg_enable = combination_index + 2;
 		}
 	}
+
+	// BACnet multistate objects are 1-based; shift decoded enum values to match codec.json
+	var enum_value_keys = [
+		'data_source',
+		'fan_control_info.status',
+		'fan_control_mode',
+		'interface_type_cfg',
+		'lorawan_configuration_settings.mode',
+		'system_status',
+		'temperature_control_info.status',
+		'temperature_control_mode',
+		'temperature_data_source_cfg',
+		'temperature_unit',
+		'threshold_alarm_cfg.mode'
+	];
+	for (var enum_key_index = 0; enum_key_index < enum_value_keys.length; enum_key_index++) {
+		if (hasPath(decoded, enum_value_keys[enum_key_index])) {
+			setPath(decoded, enum_value_keys[enum_key_index], getPath(decoded, enum_value_keys[enum_key_index]) + 1);
+		}
+	}
+	// temperature_alarm.type carries non-contiguous protocol codes; map to codec.json order
+	var temperature_alarm_type_map = {
+		0: 1, 1: 2, 2: 3, 3: 4,
+		16: 5, 17: 6, 18: 7, 19: 8, 20: 9, 21: 10, 22: 11, 23: 12,
+		32: 13, 33: 14, 34: 15, 35: 16,
+		48: 17, 49: 18, 50: 19, 51: 20
+	};
+	if (decoded.temperature_alarm && temperature_alarm_type_map[decoded.temperature_alarm.type] !== undefined) {
+		decoded.temperature_alarm.type = temperature_alarm_type_map[decoded.temperature_alarm.type];
+	}
 }
 
 function collectCombination(order, start, depth, size, current, result) {
