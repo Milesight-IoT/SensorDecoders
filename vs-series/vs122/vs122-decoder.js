@@ -599,7 +599,7 @@ function readPassiveOccupancyTimeoutAlarmStatus(status) {
 }
 
 function readSDCardStatus(status) {
-    var status_map = { 0: "normal", 1: "no_card", 3: "storage_full", 4: "card_error", 5: "need_format" };
+    var status_map = { 0: "normal", 1: "no_card", 2: "formatting", 3: "storage_full", 4: "card_error", 5: "need_format" };
     return getValue(status_map, status);
 }
 

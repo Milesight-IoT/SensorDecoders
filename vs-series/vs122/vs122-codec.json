@@ -1577,6 +1577,7 @@
             "values": [
                 { "value": 0, "name": "normal" },
                 { "value": 1, "name": "no_card" },
+                { "value": 2, "name": "formatting" },
                 { "value": 3, "name": "storage_full" },
                 { "value": 4, "name": "card_error" },
                 { "value": 5, "name": "need_format" }

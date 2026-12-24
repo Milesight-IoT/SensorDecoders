@@ -51,7 +51,7 @@ For more detailed information, please visit [Milesight Official Website](https:/
 |  Passive Occupancy Time  | 0x1B | 0xD9 |   5    | id(1B) + passive_occupancy_time_avg(2B) + passive_occupancy_time_max(2B)<br/>passive_occupancy_time_avg, unit: second                                                                                                             |
 |      Region Occupancy     | 0x1C | 0xDB |   8    | region_1_occupancy(4bit) + region_2_occupancy(4bit) + ... + region_16_occupancy(4bit)<br/>region_1_occupancy, values: (0: vacant, 1: occupied, 2: passive_occupied)<br/>low nibble is the odd region, high nibble is the even region |
 | Passive Occupancy Timeout Alarm | 0x1E | 0xDC |   2    | passive_occupancy_timeout_alarm.region(1B) + passive_occupancy_timeout_alarm.status(1B)<br/>region, values: (0: full view, 1-16: region)<br/>status, values: (0: normal, 1: alarm, 2: time_reset)<br/>a frame can carry several alarms, they are decoded as an array (one element when there is only one)                             |
-|       SD Card Alarm       | 0x1F | 0xDD |   2    | sd_card_alarm.status(1B) + sd_card_alarm.card_status(1B)<br/>status, values: (0: normal, 1: alarm)<br/>card_status, values: (0: normal, 1: no_card, 3: storage_full, 4: card_error, 5: need_format)                               |
+|       SD Card Alarm       | 0x1F | 0xDD |   2    | sd_card_alarm.status(1B) + sd_card_alarm.card_status(1B)<br/>status, values: (0: normal, 1: alarm)<br/>card_status, values: (0: normal, 1: no_card, 2: formatting, 3: storage_full, 4: card_error, 5: need_format)                               |
 |       History Data        | 0x20 | 0xCE |   -    | timestamp(4B) + type(1B) + data(NB), see [History Data](#history-data)                                                                                                                                                            |
 |      Radar Occupancy      | 0x21 | 0xDE |   8    | radar_occupancy.status(1B) + radar_occupancy.target_count(1B) + radar_occupancy.target_1_distance(2B) + radar_occupancy.target_2_distance(2B) + radar_occupancy.target_3_distance(2B)<br/>status, values: (0: vacant, 1: occupied)<br/>target_N_distance, unit: mm |
 |     Detection Status     | 0x22 | 0xDF |   1    | detection_status(1B)<br/>detection_status, values: (0: normal, 1: abnormal)                                                                                                                                                        |
@@ -169,6 +169,15 @@ For more detailed information, please visit [Milesight Official Website](https:/
     "sd_card_alarm": {
         "status": "alarm",
         "card_status": "storage_full"
+    }
+}
+
+// 0F85FD9D3C6B 1FDD0102
+{
+    "timestamp": 1799134717,
+    "sd_card_alarm": {
+        "status": "alarm",
+        "card_status": "formatting"
     }
 }
 
