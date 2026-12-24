@@ -1250,6 +1250,7 @@ function setDeviceTime(device_time) {
  * @param {number} d2d_passive_occupied_config.enable values: (0: disable, 1: enable)
  * @param {string} d2d_passive_occupied_config.command
  * @example { "d2d_passive_occupied_config": { "region": 1, "enable": 1, "command": "1111" } }
+ * when RAW_VALUE is 0x00 pass the value names instead: { "d2d_passive_occupied_config": { "region": 1, "enable": "enable", "command": "1111" } }
  */
 function setD2DPassiveOccupiedConfig(d2d_passive_occupied_config) {
     var region = d2d_passive_occupied_config.region;
@@ -1285,6 +1286,7 @@ function setD2DPassiveOccupiedConfig(d2d_passive_occupied_config) {
  * d2d passive occupancy master switch
  * @param {number} d2d_passive_occupied_enable values: (0: disable, 1: enable)
  * @example { "d2d_passive_occupied_enable": 1 }
+ * when RAW_VALUE is 0x00 pass the value names instead: { "d2d_passive_occupied_enable": "enable" }
  */
 function setD2DPassiveOccupiedEnable(d2d_passive_occupied_enable) {
     var enable_map = { 0: "disable", 1: "enable" };
@@ -1305,6 +1307,7 @@ function setD2DPassiveOccupiedEnable(d2d_passive_occupied_enable) {
  * the device answers with the SD card alarm report (0x1F/0xDD), not with an echo of this command
  * @param {number} storage_status_query values: (0: no, 1: yes)
  * @example { "storage_status_query": 1 }
+ * when RAW_VALUE is 0x00 pass the value names instead: { "storage_status_query": "yes" }
  */
 function queryStorageStatus(storage_status_query) {
     var yes_no_map = { 0: "no", 1: "yes" };
@@ -1323,6 +1326,7 @@ function queryStorageStatus(storage_status_query) {
  * format the SD card
  * @param {number} sd_card_format values: (0: no, 1: yes)
  * @example { "sd_card_format": 1 }
+ * when RAW_VALUE is 0x00 pass the value names instead: { "sd_card_format": "yes" }
  */
 function formatSDCard(sd_card_format) {
     var yes_no_map = { 0: "no", 1: "yes" };
@@ -1341,6 +1345,7 @@ function formatSDCard(sd_card_format) {
  * radar occupancy assist switch
  * @param {number} radar_occupancy_assist_enable values: (0: disable, 1: enable)
  * @example { "radar_occupancy_assist_enable": 1 }
+ * when RAW_VALUE is 0x00 pass the value names instead: { "radar_occupancy_assist_enable": "enable" }
  */
 function setRadarOccupancyAssistEnable(radar_occupancy_assist_enable) {
     var enable_map = { 0: "disable", 1: "enable" };
@@ -1410,6 +1415,7 @@ function setRegionPassbyFilterConfig(region_passby_filter_config) {
  * @param {number} passive_occupancy_config.min_occupancy_time unit: second, range: [0, 3600]
  * @param {number} passive_occupancy_config.timeout unit: second, range: [1, 86400]
  * @example { "passive_occupancy_config": { "enable": 1, "timeout_alarm_enable": 1, "leftover_type": 7, "min_occupancy_time": 5, "timeout": 300 } }
+ * when RAW_VALUE is 0x00 pass the value names instead: { "passive_occupancy_config": { "enable": "enable", "timeout_alarm_enable": "enable", "leftover_type": 7, "min_occupancy_time": 5, "timeout": 300 } }
  */
 function setPassiveOccupancyConfig(passive_occupancy_config) {
     var buffer = new Buffer(10);
@@ -1430,6 +1436,7 @@ function setPassiveOccupancyConfig(passive_occupancy_config) {
  * @param {number} region_passive_occupancy_config.min_occupancy_time unit: second, range: [0, 3600]
  * @param {number} region_passive_occupancy_config.timeout unit: second, range: [1, 86400]
  * @example { "region_passive_occupancy_config": { "region": 1, "enable": 1, "timeout_alarm_enable": 1, "leftover_type": 7, "min_occupancy_time": 5, "timeout": 300 } }
+ * when RAW_VALUE is 0x00 pass the value names instead: { "region_passive_occupancy_config": { "region": 1, "enable": "enable", "timeout_alarm_enable": "enable", "leftover_type": 7, "min_occupancy_time": 5, "timeout": 300 } }
  */
 function setRegionPassiveOccupancyConfig(region_passive_occupancy_config) {
     var region = region_passive_occupancy_config.region;
