@@ -2,6 +2,18 @@
   "version": "1.0.0",
   "object": [
     {
+      "id": "battery",
+      "name": "Battery",
+      "value": "",
+      "unit": "%",
+      "access_mode": "R",
+      "data_type": "NUMBER",
+      "value_type": "UINT8",
+      "bacnet_type": "analog_input_object",
+      "bacnet_unit_type_id": 98,
+      "bacnet_unit_type": "UNITS_PERCENT"
+    },
+    {
       "id": "odm_id",
       "name": "ODM ID",
       "value": "",
@@ -1211,8 +1223,8 @@
           "name": "collect abnormal"
         },
         {
-          "value": 0,
-          "name": "collect abnormal"
+          "value": 1,
+          "name": "Unsupported Command"
         }
       ],
       "bacnet_type": "multistate_input_object",
@@ -1234,8 +1246,8 @@
           "name": "collect abnormal"
         },
         {
-          "value": 0,
-          "name": "collect abnormal"
+          "value": 1,
+          "name": "Unsupported Command"
         }
       ],
       "bacnet_type": "multistate_input_object",
