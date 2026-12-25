@@ -27,32 +27,9 @@ function Encoder(obj, port) {
 }
 /* eslint-enable */
 
-function normalizeEnumValue(payload) {
-	// codec.json enum values are 1-based for BACnet; convert to 0-based protocol codes
-	var enum_value_keys = [
-		'data_source',
-		'fan_control_info.status',
-		'fan_control_mode',
-		'interface_type_cfg',
-		'lorawan_configuration_settings.mode',
-		'system_status',
-		'temperature_control_info.status',
-		'temperature_control_mode',
-		'temperature_data_source_cfg',
-		'temperature_unit',
-		'threshold_alarm_cfg.mode'
-	];
-	for (var enum_key_index = 0; enum_key_index < enum_value_keys.length; enum_key_index++) {
-		if (hasPath(payload, enum_value_keys[enum_key_index])) {
-			setPath(payload, enum_value_keys[enum_key_index], getPath(payload, enum_value_keys[enum_key_index]) - 1);
-		}
-	}
-	return payload;
-}
 function milesightDeviceEncode(payload) {
 	normalizeArrayParams(payload);
 	processTemperature(payload);
-	normalizeEnumValue(payload);
 	var encoded = [];
 	//0xff
 	if ('request_check_sequence_number' in payload) {
