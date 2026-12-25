@@ -336,9 +336,9 @@ function milesightDeviceDecode(bytes) {
 						decoded.historical_data_retrieval.humidity = readUInt8(bytes, counterObj, 1) / 2;
 						var bitOptions = readUInt8(bytes, counterObj, 1);
 						// 0:data invalid, 1:data valid
-						decoded.historical_data_retrieval.pir_type = extractBits(bitOptions, 6, 7);
+						decoded.historical_data_retrieval.pir_type = extractBits(bitOptions, 7, 8);
 						// 0:vacant, 1:trigger
-						decoded.historical_data_retrieval.pir_status = extractBits(bitOptions, 0, 6);
+						decoded.historical_data_retrieval.pir_status = extractBits(bitOptions, 0, 7);
 						decoded.historical_data_retrieval.pir_count = readUInt16LE(bytes, counterObj, 2);
 						// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
 						decoded.historical_data_retrieval.als_level_type = readUInt8(bytes, counterObj, 1);
@@ -360,9 +360,9 @@ function milesightDeviceDecode(bytes) {
 						decoded.historical_data_retrieval_lux.humidity = readUInt8(bytes, counterObj, 1) / 2;
 						var bitOptions = readUInt8(bytes, counterObj, 1);
 						// 0:data invalid, 1:data valid
-						decoded.historical_data_retrieval_lux.pir_type = extractBits(bitOptions, 6, 7);
+						decoded.historical_data_retrieval_lux.pir_type = extractBits(bitOptions, 7, 8);
 						// 0:vacant, 1:trigger
-						decoded.historical_data_retrieval_lux.pir_status = extractBits(bitOptions, 0, 6);
+						decoded.historical_data_retrieval_lux.pir_status = extractBits(bitOptions, 0, 7);
 						decoded.historical_data_retrieval_lux.pir_count = readUInt16LE(bytes, counterObj, 2);
 						// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
 						decoded.historical_data_retrieval_lux.lux_type = readUInt8(bytes, counterObj, 1);
