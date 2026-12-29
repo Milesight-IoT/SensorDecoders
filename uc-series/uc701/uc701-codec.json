@@ -2,8 +2,8 @@
     "version": "1.0.0",
     "object": [
         {
-            "id": "air_power_settings.heating_power",
-            "name": "Heating Power(Air Conditioning Power Setting)",
+            "id": "air_condition_power_settings.cooling_power",
+            "name": "Refrigeration Power(Air Conditioning Power Setting)",
             "value": "0",
             "unit": "W",
             "access_mode": "RW",
@@ -19,8 +19,8 @@
             "reference": []
         },
         {
-            "id": "air_power_settings.refrigeration_power",
-            "name": "Refrigeration Power(Air Conditioning Power Setting)",
+            "id": "air_condition_power_settings.heating_power",
+            "name": "Heating Power(Air Conditioning Power Setting)",
             "value": "0",
             "unit": "W",
             "access_mode": "RW",
@@ -1734,13 +1734,13 @@
             "bacnet_unit_type_id": 62,
             "bacnet_unit_type": "UNITS_DEGREES_CELSIUS",
             "reference": [
-                "infrared_cmd_status.cmd.air_volume",
+                "infrared_cmd_status.cmd.fan_mode",
                 "infrared_cmd_status.cmd.mode",
                 "infrared_cmd_status.cmd.switch"
             ]
         },
         {
-            "id": "infrared_cmd_status.cmd.air_volume",
+            "id": "infrared_cmd_status.cmd.fan_mode",
             "name": "Fan Mode(Infrared Command)",
             "value": "",
             "unit": "",
@@ -1820,7 +1820,7 @@
             "bacnet_unit_type": "UNITS_NO_UNITS",
             "reference": [
                 "infrared_cmd_status.cmd.switch",
-                "infrared_cmd_status.cmd.air_volume"
+                "infrared_cmd_status.cmd.fan_mode"
             ]
         },
         {
@@ -1846,7 +1846,7 @@
             "bacnet_unit_type": "UNITS_NO_UNITS",
             "reference": [
                 "infrared_cmd_status.cmd.mode",
-                "infrared_cmd_status.cmd.air_volume"
+                "infrared_cmd_status.cmd.fan_mode"
             ]
         },
         {
@@ -1865,7 +1865,7 @@
             "bacnet_unit_type_id": 64,
             "bacnet_unit_type": "UNITS_DEGREES_FAHRENHEIT",
             "reference": [
-                "infrared_cmd_status.cmd.air_volume",
+                "infrared_cmd_status.cmd.fan_mode",
                 "infrared_cmd_status.cmd.mode",
                 "infrared_cmd_status.cmd.switch"
             ]
@@ -1906,29 +1906,6 @@
             ]
         },
         {
-            "id": "infrared_learn.package_status",
-            "name": "Infrared Package Status(Infrared Learn)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "R",
-            "data_type": "ENUM",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "No infrared format packet"
-                },
-                {
-                    "value": 1,
-                    "name": "Infrared format package already exists"
-                }
-            ],
-            "bacnet_type": "multistate_input_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": []
-        },
-        {
             "id": "infrared_learn.predefine_brand",
             "name": "Predefine Brand(Infrared Learn)",
             "value": "0",
@@ -1963,57 +1940,6 @@
                 }
             ],
             "bacnet_type": "multistate_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": []
-        },
-        {
-            "id": "infrared_learn.status",
-            "name": "Learn Status(Infrared Learn)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "R",
-            "data_type": "ENUM",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "Non learning state"
-                },
-                {
-                    "value": 1,
-                    "name": "During a learning session"
-                },
-                {
-                    "value": 2,
-                    "name": "In secondary learning (requires secondary learning+or - key)"
-                },
-                {
-                    "value": 3,
-                    "name": "In secondary learning (requires secondary learning mode key)"
-                },
-                {
-                    "value": 4,
-                    "name": "In secondary learning (requires secondary learning of wind keys)"
-                },
-                {
-                    "value": 5,
-                    "name": "Learning failure (timeout failure)"
-                },
-                {
-                    "value": 6,
-                    "name": "Learning failed (code library matching failed)"
-                },
-                {
-                    "value": 7,
-                    "name": "Success in Learning (One Study)"
-                },
-                {
-                    "value": 8,
-                    "name": "Learning success (secondary learning)"
-                }
-            ],
-            "bacnet_type": "multistate_input_object",
             "bacnet_unit_type_id": 95,
             "bacnet_unit_type": "UNITS_NO_UNITS",
             "reference": []
@@ -2679,7 +2605,7 @@
             "values": [
                 {
                     "value": 0,
-                    "name": "0.5"
+                    "name": "Unsupported Command"
                 },
                 {
                     "value": 1,
@@ -2938,9 +2864,7 @@
             "reference": [
                 "temperature_control_mode_enable.cool",
                 "temperature_control_mode_enable.dehumidify",
-                "temperature_control_mode_enable.em_heat",
                 "temperature_control_mode_enable.heat",
-                "temperature_control_mode_enable.reserved",
                 "temperature_control_mode_enable.ventilate"
             ]
         },
@@ -2968,9 +2892,7 @@
             "reference": [
                 "temperature_control_mode_enable.auto",
                 "temperature_control_mode_enable.dehumidify",
-                "temperature_control_mode_enable.em_heat",
                 "temperature_control_mode_enable.heat",
-                "temperature_control_mode_enable.reserved",
                 "temperature_control_mode_enable.ventilate"
             ]
         },
@@ -2998,39 +2920,7 @@
             "reference": [
                 "temperature_control_mode_enable.auto",
                 "temperature_control_mode_enable.cool",
-                "temperature_control_mode_enable.em_heat",
                 "temperature_control_mode_enable.heat",
-                "temperature_control_mode_enable.reserved",
-                "temperature_control_mode_enable.ventilate"
-            ]
-        },
-        {
-            "id": "temperature_control_mode_enable.em_heat",
-            "name": "EM Heat Mode(Temperature Control Mode Enable)",
-            "value": "1",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "disable"
-                },
-                {
-                    "value": 1,
-                    "name": "enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "temperature_control_mode_enable.auto",
-                "temperature_control_mode_enable.cool",
-                "temperature_control_mode_enable.dehumidify",
-                "temperature_control_mode_enable.heat",
-                "temperature_control_mode_enable.reserved",
                 "temperature_control_mode_enable.ventilate"
             ]
         },
@@ -3059,38 +2949,6 @@
                 "temperature_control_mode_enable.auto",
                 "temperature_control_mode_enable.cool",
                 "temperature_control_mode_enable.dehumidify",
-                "temperature_control_mode_enable.em_heat",
-                "temperature_control_mode_enable.reserved",
-                "temperature_control_mode_enable.ventilate"
-            ]
-        },
-        {
-            "id": "temperature_control_mode_enable.reserved",
-            "name": "Reserved(Temperature Control Mode Enable)",
-            "value": "0",
-            "unit": "",
-            "access_mode": "RW",
-            "data_type": "BOOL",
-            "value_type": "UINT8",
-            "values": [
-                {
-                    "value": 0,
-                    "name": "disable"
-                },
-                {
-                    "value": 1,
-                    "name": "enable"
-                }
-            ],
-            "bacnet_type": "binary_value_object",
-            "bacnet_unit_type_id": 95,
-            "bacnet_unit_type": "UNITS_NO_UNITS",
-            "reference": [
-                "temperature_control_mode_enable.auto",
-                "temperature_control_mode_enable.cool",
-                "temperature_control_mode_enable.dehumidify",
-                "temperature_control_mode_enable.em_heat",
-                "temperature_control_mode_enable.heat",
                 "temperature_control_mode_enable.ventilate"
             ]
         },
@@ -3119,9 +2977,7 @@
                 "temperature_control_mode_enable.auto",
                 "temperature_control_mode_enable.cool",
                 "temperature_control_mode_enable.dehumidify",
-                "temperature_control_mode_enable.em_heat",
-                "temperature_control_mode_enable.heat",
-                "temperature_control_mode_enable.reserved"
+                "temperature_control_mode_enable.heat"
             ]
         },
         {
@@ -3870,7 +3726,7 @@
             "id": "window_opening_detection_settings.celsius_difference_in_temperature",
             "name": "Celsius Temperature Change(Open Window Detection)",
             "value": "3",
-            "unit": "K",
+            "unit": "ΔK",
             "access_mode": "RW",
             "data_type": "NUMBER",
             "value_type": "FLOAT",

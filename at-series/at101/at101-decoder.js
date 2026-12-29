@@ -182,7 +182,7 @@ function handle_downlink_response(channel_type, bytes, offset) {
             decoded.wifi_positioning_config = wifi_positioning_config;
             break;
         case 0x3b:
-            decoded.time_sync_enable = readEnableStatus(readUInt8(bytes[offset]));
+            decoded.time_sync_enable = readTimeSyncEnable(readUInt8(bytes[offset]));
             offset += 1;
             break;
         case 0x3c:
@@ -377,6 +377,11 @@ function readYesNoStatus(status) {
 function readEnableStatus(status) {
     var status_map = { 0: "disable", 1: "enable" };
     return getValue(status_map, status);
+}
+
+function readTimeSyncEnable(type) {
+    var enable_map = { 0: "disable", 2: "enable" };
+    return getValue(enable_map, type);
 }
 
 function readTimeZone(time_zone) {

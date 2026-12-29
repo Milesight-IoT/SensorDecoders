@@ -471,14 +471,14 @@ function milesightDeviceEncode(payload) {
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0x06_0x9d
-	if ('Lux' in payload) {
+	if ('lux' in payload) {
 		var buffer = new Buffer();
 		buffer.writeUInt8(0x06);
 		buffer.writeUInt8(0x9d);
-		if (payload.Lux < 0 || payload.Lux > 60000) {
-			throw new Error('Lux must be between 0 and 60000');
+		if (payload.lux < 0 || payload.lux > 60000) {
+			throw new Error('lux must be between 0 and 60000');
 		}
-		buffer.writeUInt16LE(payload.Lux);
+		buffer.writeUInt16LE(payload.lux);
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0x07_0x7d
@@ -520,12 +520,12 @@ function milesightDeviceEncode(payload) {
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0xb6_0x9d
-	if ('Lux_collection_anomaly' in payload) {
+	if ('lux_collection_anomaly' in payload) {
 		var buffer = new Buffer();
 		buffer.writeUInt8(0xb6);
 		buffer.writeUInt8(0x9d);
 		// 0:collect abnormal, 1:collect out of range
-		buffer.writeUInt8(payload.Lux_collection_anomaly.type);
+		buffer.writeUInt8(payload.lux_collection_anomaly.type);
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0xb7_0x7d
@@ -548,13 +548,13 @@ function milesightDeviceEncode(payload) {
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0x86_0x9d
-	if ('Lux_alarm' in payload) {
+	if ('lux_alarm' in payload) {
 		var buffer = new Buffer();
 		buffer.writeUInt8(0x86);
 		buffer.writeUInt8(0x9d);
-		buffer.writeUInt16LE(payload.Lux_alarm.Lux);
+		buffer.writeUInt16LE(payload.lux_alarm.lux);
 		// 16:dim, 17:bright
-		buffer.writeUInt8(payload.Lux_alarm.alarm_type);
+		buffer.writeUInt8(payload.lux_alarm.alarm_type);
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0x87_0x7d
@@ -597,32 +597,32 @@ function milesightDeviceEncode(payload) {
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0x21_0xce
-	if ('historical_data_retrieval_Lux' in payload) {
+	if ('historical_data_retrieval_lux' in payload) {
 		var buffer = new Buffer();
 		buffer.writeUInt8(0x21);
 		buffer.writeUInt8(0xce);
-		buffer.writeUInt32LE(payload.historical_data_retrieval_Lux.timestamp);
+		buffer.writeUInt32LE(payload.historical_data_retrieval_lux.timestamp);
 		// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
-		buffer.writeUInt8(payload.historical_data_retrieval_Lux.temperature_type);
-		buffer.writeInt16LE(payload.historical_data_retrieval_Lux.temperature * 10);
+		buffer.writeUInt8(payload.historical_data_retrieval_lux.temperature_type);
+		buffer.writeInt16LE(payload.historical_data_retrieval_lux.temperature * 10);
 		// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
-		buffer.writeUInt8(payload.historical_data_retrieval_Lux.humidity_type);
-		buffer.writeUInt8(payload.historical_data_retrieval_Lux.humidity * 2);
+		buffer.writeUInt8(payload.historical_data_retrieval_lux.humidity_type);
+		buffer.writeUInt8(payload.historical_data_retrieval_lux.humidity * 2);
 		var bitOptions = 0;
 		// 0:data invalid, 1:data valid
-		bitOptions |= payload.historical_data_retrieval_Lux.pir_type << 6;
+		bitOptions |= payload.historical_data_retrieval_lux.pir_type << 6;
 
 		// 0:vacant, 1:trigger
-		bitOptions |= payload.historical_data_retrieval_Lux.pir_status << 0;
+		bitOptions |= payload.historical_data_retrieval_lux.pir_status << 0;
 
 		buffer.writeUInt8(bitOptions);
-		buffer.writeUInt16LE(payload.historical_data_retrieval_Lux.pir_count);
+		buffer.writeUInt16LE(payload.historical_data_retrieval_lux.pir_count);
 		// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
-		buffer.writeUInt8(payload.historical_data_retrieval_Lux.Lux_type);
-		buffer.writeUInt16LE(payload.historical_data_retrieval_Lux.Lux);
+		buffer.writeUInt8(payload.historical_data_retrieval_lux.lux_type);
+		buffer.writeUInt16LE(payload.historical_data_retrieval_lux.lux);
 		// 0:data invalid, 1:data valid, 2:data out of range, 3:data collect abnormal
-		buffer.writeUInt8(payload.historical_data_retrieval_Lux.co2_type);
-		buffer.writeUInt16LE(payload.historical_data_retrieval_Lux.co2);
+		buffer.writeUInt8(payload.historical_data_retrieval_lux.co2_type);
+		buffer.writeUInt16LE(payload.historical_data_retrieval_lux.co2);
 		encoded = encoded.concat(buffer.toBytes());
 	}
 	//0xf9_0xbd
@@ -928,19 +928,19 @@ function cmdMap() {
 		"humidity": "04_0x68",
 		"pir": "05_0x9f",
 		"als_level": "06_0xcb",
-		"Lux": "06_0x9d",
+		"lux": "06_0x9d",
 		"co2": "07_0x7d",
 		"pir_status_change": "05_0x00",
 		"temperature_collection_anomaly": "b3_0x67",
 		"humidity_collection_anomaly": "b4_0x68",
 		"illuminace_collection_anomaly": "b6_0xcb",
-		"Lux_collection_anomaly": "b6_0x9d",
+		"lux_collection_anomaly": "b6_0x9d",
 		"co2_collection_anomaly": "b7_0x7d",
 		"temperature_alarm": "83_0x67",
-		"Lux_alarm": "86_0x9d",
+		"lux_alarm": "86_0x9d",
 		"co2_alarm": "87_0x7d",
 		"historical_data_retrieval": "20_0xce",
-		"historical_data_retrieval_Lux": "21_0xce",
+		"historical_data_retrieval_lux": "21_0xce",
 		"reporting_interval": "f9_0xbd",
 		"collecting_interval": "f9_0xbe",
 		"alarm_reporting_times": "ff_0xf2",
