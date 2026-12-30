@@ -50,7 +50,7 @@ function milesightDeviceDecode(bytes) {
         }
         // DEVICE STATUS
         else if (channel_id === 0xff && channel_type === 0x0b) {
-            decoded.device_status = readDeviceStatus(bytes[i]);
+            decoded.device_status = readDeviceStatus(bytes[i] === 0xff ? 1 : bytes[i]);
             i += 1;
         }
         // LORAWAN CLASS
@@ -67,6 +67,16 @@ function milesightDeviceDecode(bytes) {
         else if (channel_id === 0xff && channel_type === 0xff) {
             decoded.tsl_version = readTslVersion(bytes.slice(i, i + 2));
             i += 2;
+        }
+        // ODM ID
+        else if (channel_id === 0xff && channel_type === 0xe7) {
+            decoded.odm_id = readSerialNumber(bytes.slice(i, i + 2));
+            i += 2;
+        }
+        // SUB VERSION
+        else if (channel_id === 0xff && channel_type === 0xe8) {
+            decoded.sub_version = readSubVersion(bytes.slice(i, i + 4));
+            i += 4;
         }
         // BATTERY
         else if (channel_id === 0x01 && channel_type === 0x75) {
@@ -194,6 +204,10 @@ function handle_downlink_response(channel_type, bytes, offset) {
             break;
         case 0x17:
             decoded.time_zone = readTimeZone(readInt16LE(bytes.slice(offset, offset + 2)));
+            offset += 2;
+            break;
+        case 0xbd:
+            decoded.time_zone = readTimeZoneMinutes(readInt16LE(bytes.slice(offset, offset + 2)));
             offset += 2;
             break;
         case 0x1a:
@@ -380,6 +394,25 @@ function readEnableStatus(status) {
 function readTimeSyncEnable(type) {
     var enable_map = { 0: "disable", 2: "enable" };
     return getValue(enable_map, type);
+}
+
+function readSubVersion(bytes) {
+    var release = (bytes[0] & 0xff).toString(16);
+    var alpha = (bytes[1] & 0xff).toString(16);
+    var unit_test = (bytes[2] & 0xff).toString(16);
+    var test = (bytes[3] & 0xff).toString(16);
+
+    var versions = [];
+    if (release !== "0") versions.push("r" + release);
+    if (alpha !== "0") versions.push("a" + alpha);
+    if (unit_test !== "0") versions.push("u" + unit_test);
+    if (test !== "0") versions.push("t" + test);
+    return versions.join("-");
+}
+
+function readTimeZoneMinutes(time_zone) {
+    var timezone_map = { "-720": "UTC-12", "-660": "UTC-11", "-600": "UTC-10", "-570": "UTC-9:30", "-540": "UTC-9", "-480": "UTC-8", "-420": "UTC-7", "-360": "UTC-6", "-300": "UTC-5", "-240": "UTC-4", "-210": "UTC-3:30", "-180": "UTC-3", "-120": "UTC-2", "-60": "UTC-1", 0: "UTC", 60: "UTC+1", 120: "UTC+2", 180: "UTC+3", 210: "UTC+3:30", 240: "UTC+4", 270: "UTC+4:30", 300: "UTC+5", 330: "UTC+5:30", 345: "UTC+5:45", 360: "UTC+6", 390: "UTC+6:30", 420: "UTC+7", 480: "UTC+8", 540: "UTC+9", 570: "UTC+9:30", 600: "UTC+10", 630: "UTC+10:30", 660: "UTC+11", 720: "UTC+12", 765: "UTC+12:45", 780: "UTC+13", 840: "UTC+14" };
+    return getValue(timezone_map, time_zone);
 }
 
 function readTimeZone(time_zone) {
