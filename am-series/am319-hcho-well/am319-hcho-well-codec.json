@@ -536,6 +536,22 @@
             "bacnet_unit_type": "UNITS_NO_UNITS"
         },
         {
+            "id": "time_zone_unit",
+            "name": "Time Zone Unit",
+            "value": "",
+            "unit": "",
+            "access_mode": "W",
+            "data_type": "ENUM",
+            "value_type": "UINT8",
+            "values": [
+                { "value": 0, "name": "hour" },
+                { "value": 1, "name": "minute" }
+            ],
+            "bacnet_type": "multistate_value_object",
+            "bacnet_unit_type_id": 95,
+            "bacnet_unit_type": "UNITS_NO_UNITS"
+        },
+        {
             "id": "tvoc_unit",
             "name": "TVOC Unit",
             "value": "",
