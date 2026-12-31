@@ -720,7 +720,7 @@
             "reference": [
                 "co2_abc_calibration_settings.enable",
                 "co2_abc_calibration_settings.period",
-                "co2_abc_calibration_settings.calibration_value"
+                "co2_abc_calibration_settings.target_value"
             ]
         },
         {
@@ -737,11 +737,11 @@
             "reference": [
                 "co2_abc_calibration_settings.enable",
                 "co2_abc_calibration_settings.period",
-                "co2_abc_calibration_settings.calibration_value"
+                "co2_abc_calibration_settings.target_value"
             ]
         },
         {
-            "id": "co2_abc_calibration_settings.calibration_value",
+            "id": "co2_abc_calibration_settings.target_value",
             "name": "CO2 ABC Calibration Settings (Calibration Value)",
             "value": "",
             "unit": "ppm",
@@ -754,7 +754,7 @@
             "reference": [
                 "co2_abc_calibration_settings.enable",
                 "co2_abc_calibration_settings.period",
-                "co2_abc_calibration_settings.calibration_value"
+                "co2_abc_calibration_settings.target_value"
             ]
         },
         {

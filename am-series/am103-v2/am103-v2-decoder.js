@@ -216,8 +216,8 @@ function handle_downlink_response(channel_type, bytes, offset) {
         case 0x39:
             decoded.co2_abc_calibration_settings = {};
             decoded.co2_abc_calibration_settings.enable = readEnableStatus(bytes[offset]);
-            decoded.co2_abc_calibration_settings.target = readUInt16LE(bytes.slice(offset + 1, offset + 3));
-            decoded.co2_abc_calibration_settings.period = readUInt16LE(bytes.slice(offset + 3, offset + 5))
+            decoded.co2_abc_calibration_settings.period = readUInt16LE(bytes.slice(offset + 1, offset + 3));
+            decoded.co2_abc_calibration_settings.target_value = readUInt16LE(bytes.slice(offset + 3, offset + 5));
             offset += 5;
             break;
         case 0x3b:

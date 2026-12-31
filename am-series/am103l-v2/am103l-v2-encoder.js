@@ -268,13 +268,13 @@ function setCO2AlarmConfig(co2_alarm_config) {
  * @param {object} co2_abc_calibration_settings
  * @param {number} co2_abc_calibration_settings.enable values: (0: disable, 1: enable)
  * @param {number} co2_abc_calibration_settings.period unit: hour, range: [1, 65535]
- * @param {number} co2_abc_calibration_settings.calibration_value unit: ppm, range: [1, 65535]
- * @example { "co2_abc_calibration_settings": { "enable": 1, "period": 168, "calibration_value": 400 } }
+ * @param {number} co2_abc_calibration_settings.target_value unit: ppm, range: [1, 65535]
+ * @example { "co2_abc_calibration_settings": { "enable": 1, "period": 168, "target_value": 400 } }
  */
 function setCO2AutoBackgroundCalibrationSettings(co2_abc_calibration_settings) {
     var enable = co2_abc_calibration_settings.enable;
     var period = co2_abc_calibration_settings.period;
-    var calibration_value = co2_abc_calibration_settings.calibration_value;
+    var target_value = co2_abc_calibration_settings.target_value;
 
     var enable_map = { 0: "disable", 1: "enable" };
     var enable_values = getValues(enable_map);
@@ -284,8 +284,8 @@ function setCO2AutoBackgroundCalibrationSettings(co2_abc_calibration_settings) {
     if (period < 1 || period > 65535) {
         throw new Error("co2_abc_calibration_settings.period must be between 1 and 65535");
     }
-    if (calibration_value < 1 || calibration_value > 65535) {
-        throw new Error("co2_abc_calibration_settings.calibration_value must be between 1 and 65535");
+    if (target_value < 1 || target_value > 65535) {
+        throw new Error("co2_abc_calibration_settings.target_value must be between 1 and 65535");
     }
 
     var buffer = new Buffer(7);
@@ -293,7 +293,7 @@ function setCO2AutoBackgroundCalibrationSettings(co2_abc_calibration_settings) {
     buffer.writeUInt8(0x39);
     buffer.writeUInt8(getValue(enable_map, enable));
     buffer.writeUInt16LE(period);
-    buffer.writeUInt16LE(calibration_value);
+    buffer.writeUInt16LE(target_value);
     return buffer.toBytes();
 }
 
